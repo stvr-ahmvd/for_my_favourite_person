@@ -277,6 +277,13 @@
       animation: heartbeat 1.9s ease-in-out infinite;
       pointer-events: auto;
       cursor: pointer;
+      font-family: "Apple Color Emoji", "SF Pro Text", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      font-style: normal;
+    }
+
+    .emoji {
+      font-family: "Apple Color Emoji", "SF Pro Text", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+      font-style: normal;
     }
 
     /* Make secret footer tappable for the Easter Egg without disrupting layout */
@@ -309,54 +316,9 @@
     body.wallpaper-mode .controls,
     body.wallpaper-mode .secret-footer,
     body.wallpaper-mode .bloom-pop,
-    body.wallpaper-mode .drag-hint,
-    body.wallpaper-mode .a2hs-hint {
+    body.wallpaper-mode .drag-hint {
       opacity: 0 !important;
       pointer-events: none !important;
-    }
-
-    /* Subtle Add-to-Home-Screen hint pill */
-    .a2hs-hint {
-      position: fixed;
-      top: calc(max(12px, env(safe-area-inset-top)) + 4px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      z-index: 40;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 12px 7px 14px;
-      border-radius: 999px;
-      background: rgba(18, 11, 14, 0.84);
-      border: 1px solid rgba(243, 166, 180, 0.28);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-      font-family: ui-monospace, "SF Mono", "Menlo", monospace;
-      font-size: 10.5px;
-      letter-spacing: 0.04em;
-      color: rgba(252, 226, 232, 0.88);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      white-space: nowrap;
-      max-width: 92vw;
-    }
-
-    .a2hs-hint.show {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .a2hs-close {
-      background: transparent;
-      border: none;
-      color: rgba(243, 166, 180, 0.78);
-      font-size: 14px;
-      line-height: 1;
-      cursor: pointer;
-      padding: 0 2px;
     }
 
     body.wallpaper-mode .dedication,
@@ -770,7 +732,7 @@
     <div class="entry-card">
       <div class="entry-eyebrow">Since Feb 20, 2023</div>
       <div class="entry-title">For my true &amp; only love, Naghm</div>
-      <button class="entry-btn" id="entry-btn" type="button">Open your gift, Naghm ❤️</button>
+      <button class="entry-btn" id="entry-btn" type="button">Open your gift, Naghm <span class="emoji">❤️</span></button>
       <div class="entry-note">Tap to bloom &amp; play music</div>
     </div>
   </div>
@@ -828,7 +790,7 @@
       <div class="letter-eyebrow">For You, Always · Since Feb 20, 2023</div>
       <h2 class="letter-title" id="letter-title">My true and only love; Naghm</h2>
       <p class="letter-body" id="letter-body"></p>
-      <div class="letter-sign">always for you, Naghm ❤️</div>
+      <div class="letter-sign">always for you, Naghm <span class="emoji">❤️</span></div>
     </div>
   </div>
 
@@ -837,7 +799,7 @@
     <div class="letter-card secret-card">
       <button class="letter-close" id="secret-close" aria-label="Close">×</button>
       <div class="letter-eyebrow">Our little secret</div>
-      <h2 class="letter-title" id="secret-title">Just between us, my Doctor</h2>
+      <h2 class="letter-title" id="secret-title">Just between us, doctorty</h2>
       <p class="letter-body" style="min-height: auto;">
         You actually found our hidden note. Thank you for being my quiet calm
         in every loud day, my proudest smile, and the sweetest chapter since
@@ -853,8 +815,8 @@
   </div>
 
   <div class="a2hs-hint" id="a2hs-hint" role="status" aria-live="polite">
-    <span>Tip: Add to Home Screen to keep this bouquet as an app ❤️</span>
-    <button class="a2hs-close" id="a2hs-close" type="button" aria-label="Dismiss tip">×</button>
+      <div class="letter-sign">always for you, Naghm <span class="emoji">❤️</span></div>
+    </div>
   </div>
 
   <script>
@@ -2469,33 +2431,7 @@
           experienceStarted = true;
           introStart = performance.now();
         }, 240);
-        scheduleA2hsHint();
       });
-
-      /* ---------------------------------------------------------------
-         Subtle Add-to-Home-Screen Hint (shows once after entry)
-      --------------------------------------------------------------- */
-      const a2hsHint = document.getElementById("a2hs-hint");
-      const a2hsClose = document.getElementById("a2hs-close");
-      function scheduleA2hsHint() {
-        try {
-          if (localStorage.getItem("naghm_a2hs_dismissed") === "1") return;
-        } catch (err) {}
-        setTimeout(() => {
-          if (a2hsHint && !document.body.classList.contains("wallpaper-mode")) {
-            a2hsHint.classList.add("show");
-          }
-        }, 9500);
-      }
-      if (a2hsClose && a2hsHint) {
-        a2hsClose.addEventListener("click", (e) => {
-          e.stopPropagation();
-          a2hsHint.classList.remove("show");
-          try {
-            localStorage.setItem("naghm_a2hs_dismissed", "1");
-          } catch (err) {}
-        });
-      }
 
       /* ---------------------------------------------------------------
          Pointer / Touch Controls (Orbit + Pinch Zoom + Double-Tap Reset)
