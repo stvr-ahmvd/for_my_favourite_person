@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>My true and only love; Naghm — my Paradise ❤️</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --rose: #f3a6b4;
+      --rose-bright: #ffd9e0;
+      --rose-deep: #c95d75;
+      --champagne: #e8d2be;
+      --muted: rgba(235, 224, 226, 0.45);
+      --line: rgba(243, 166, 180, 0.22);
+      --glass: rgba(16, 10, 12, 0.72);
+      --glass-border: rgba(243, 166, 180, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: #f8ecef;
+      font-family: "Georgia", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Ambient pitch-black radial velvet glow */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 48% at 50% 38%, rgba(160, 56, 78, 0.09) 0%, rgba(40, 12, 20, 0.04) 48%, rgba(0, 0, 0, 0) 78%),
+        #000000;
+      z-index: 0;
+    }
+
+    /* GPU-friendly audio-reactive velvet glow layer */
+    .backdrop-pulse {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+      transform: scale(1);
+      will-change: opacity, transform;
+      background: radial-gradient(ellipse 64% 46% at 50% 39%, rgba(210, 74, 102, 0.34) 0%, rgba(90, 22, 38, 0.12) 48%, rgba(0, 0, 0, 0) 78%);
+      transition: background 0.65s ease;
+    }
+
+    /* Ambient canvas behind the bouquet for drifting pixel petals */
+    #petal-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Liquid Glass Entry Screen Overlay */
+    .entry-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(201, 93, 117, 0.14) 0%, rgba(12, 7, 10, 0.56) 58%, rgba(0, 0, 0, 0.72) 100%);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.9s ease,
+        backdrop-filter 0.9s ease,
+        -webkit-backdrop-filter 0.9s ease;
+    }
+
+    .entry-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      backdrop-filter: blur(0px) saturate(100%);
+      -webkit-backdrop-filter: blur(0px) saturate(100%);
+    }
+
+    .entry-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      padding: 36px 32px;
+      width: min(360px, 92vw);
+      border-radius: 28px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(243, 166, 180, 0.03) 45%, rgba(18, 10, 14, 0.24) 100%);
+      border: 1px solid rgba(255, 218, 226, 0.22);
+      box-shadow:
+        0 20px 54px rgba(0, 0, 0, 0.52),
+        0 0 38px rgba(201, 93, 117, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      transition:
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .entry-overlay.hidden .entry-card {
+      transform: scale(1.04) translateY(-8px);
+      opacity: 0;
+    }
+
+    .entry-eyebrow {
+      font-family: ui-monospace, "SF Mono", "Menlo", monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(248, 214, 222, 0.72);
+    }
+
+    .entry-title {
+      font-family: "Georgia", "Palatino Linotype", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.2rem, 4.6vw, 1.48rem);
+      color: #fff0f3;
+      line-height: 1.35;
+      text-shadow: 0 0 18px rgba(243, 166, 180, 0.36);
+    }
+
+    .entry-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 217, 224, 0.42);
+      background: linear-gradient(135deg, rgba(243, 166, 180, 0.22) 0%, rgba(201, 93, 117, 0.30) 100%);
+      color: #fff8fa;
+      font-family: "Georgia", "Palatino Linotype", serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      padding: 13px 30px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow:
+        0 10px 28px rgba(201, 93, 117, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.30);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .entry-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      background: linear-gradient(135deg, rgba(243, 166, 180, 0.40) 0%, rgba(201, 93, 117, 0.48) 100%);
+      box-shadow:
+        0 14px 34px rgba(235, 110, 138, 0.46),
+        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    }
+
+    .entry-btn:active {
+      transform: scale(0.96);
+    }
+
+    .entry-note {
+      font-family: ui-monospace, "SF Mono", "Menlo", monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(243, 210, 218, 0.52);
+    }
+
+    /* Main stacked layout matching the vertical cinema aesthetic */
+    .app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+    }
+
+    /* Top dedication header */
+    .dedication {
+      text-align: center;
+      z-index: 5;
+      pointer-events: none;
+      padding-top: 2px;
+      flex-shrink: 0;
+      animation: fadeDown 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .dedication h1 {
+      font-family: "Georgia", "Palatino Linotype", "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.08rem, 4.1vw, 1.85rem);
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      background: linear-gradient(95deg, #f5c9d2 0%, #fff2f4 35%, #f095a9 65%, #e8d2be 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(240, 128, 152, 0.32));
+      animation: shimmer 7s linear infinite;
+    }
+
+    .dedication .subtitle {
+      margin-top: 4px;
+      font-family: "Georgia", "Palatino Linotype", serif;
+      font-size: clamp(0.88rem, 2.9vw, 1.18rem);
+      letter-spacing: 0.14em;
+      color: rgba(252, 224, 229, 0.88);
+      text-shadow: 0 0 14px rgba(235, 110, 138, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .date-counter {
+      margin-top: 3px;
+      font-family: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+      font-size: clamp(9.5px, 2.2vw, 11px);
+      letter-spacing: 0.12em;
+      color: rgba(243, 198, 208, 0.62);
+      text-shadow: 0 0 10px rgba(235, 110, 138, 0.25);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle shimmering secret footer */
+    .secret-footer {
+      position: fixed;
+      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 44px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      pointer-events: none;
+      white-space: nowrap;
+      font-family: "Georgia", "Palatino Linotype", serif;
+      font-style: italic;
+      font-size: clamp(9px, 2vw, 10.5px);
+      letter-spacing: 0.08em;
+      background: linear-gradient(95deg, rgba(243, 166, 180, 0.32) 0%, rgba(255, 240, 244, 0.72) 50%, rgba(243, 166, 180, 0.32) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6.5s linear infinite;
+      opacity: 0.72;
+    }
+
+    .heart-beat {
+      display: inline-block;
+      color: #ff5b7e;
+      text-shadow: 0 0 12px rgba(255, 91, 126, 0.78);
+      animation: heartbeat 1.9s ease-in-out infinite;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    /* Make secret footer tappable for the Easter Egg without disrupting layout */
+    .secret-footer {
+      position: fixed;
+      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 44px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      pointer-events: auto;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: "Georgia", "Palatino Linotype", serif;
+      font-style: italic;
+      font-size: clamp(9px, 2vw, 10.5px);
+      letter-spacing: 0.08em;
+      background: linear-gradient(95deg, rgba(243, 166, 180, 0.32) 0%, rgba(255, 240, 244, 0.72) 50%, rgba(243, 166, 180, 0.32) 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6.5s linear infinite;
+      opacity: 0.72;
+      transition: opacity 0.45s ease;
+    }
+
+    /* Wallpaper / Polaroid Mode */
+    body.wallpaper-mode .dedication,
+    body.wallpaper-mode .code-panel,
+    body.wallpaper-mode .controls,
+    body.wallpaper-mode .secret-footer,
+    body.wallpaper-mode .bloom-pop,
+    body.wallpaper-mode .drag-hint,
+    body.wallpaper-mode .a2hs-hint {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Subtle Add-to-Home-Screen hint pill */
+    .a2hs-hint {
+      position: fixed;
+      top: calc(max(12px, env(safe-area-inset-top)) + 4px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px 7px 14px;
+      border-radius: 999px;
+      background: rgba(18, 11, 14, 0.84);
+      border: 1px solid rgba(243, 166, 180, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      font-family: ui-monospace, "SF Mono", "Menlo", monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: rgba(252, 226, 232, 0.88);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      max-width: 92vw;
+    }
+
+    .a2hs-hint.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .a2hs-close {
+      background: transparent;
+      border: none;
+      color: rgba(243, 166, 180, 0.78);
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    body.wallpaper-mode .dedication,
+    body.wallpaper-mode .code-panel,
+    body.wallpaper-mode .controls,
+    body.wallpaper-mode .secret-footer {
+      transition: opacity 0.45s ease;
+    }
+
+    .wallpaper-signature {
+      position: fixed;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      z-index: 25;
+      pointer-events: none;
+      font-family: "Georgia", "Palatino Linotype", serif;
+      font-style: italic;
+      font-size: clamp(0.92rem, 3vw, 1.08rem);
+      letter-spacing: 0.14em;
+      color: rgba(255, 228, 235, 0.72);
+      text-shadow: 0 0 18px rgba(243, 166, 180, 0.38);
+      opacity: 0;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      white-space: nowrap;
+    }
+
+    body.wallpaper-mode .wallpaper-signature {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Soft rose-glass accent for the Secret Easter Egg modal */
+    .secret-card {
+      background:
+        radial-gradient(circle at top center, rgba(243, 166, 180, 0.22), rgba(22, 12, 16, 0.90) 64%);
+      border-color: rgba(255, 212, 224, 0.40);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    }
+
+    /* Main interactive 3D mosaic stage */
+    .stage {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      max-width: 780px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: grab;
+      transition: flex 0.45s ease;
+    }
+
+    .stage:active {
+      cursor: grabbing;
+    }
+
+    #bouquet-canvas {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 16px 38px rgba(190, 72, 98, 0.16));
+    }
+
+    .drag-hint {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: rgba(244, 210, 218, 0.42);
+      pointer-events: none;
+      transition: opacity 0.8s ease;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .drag-hint.hidden {
+      opacity: 0;
+    }
+
+    /* Code aesthetic panel matching the viral video bottom section */
+    .code-panel {
+      width: min(560px, 96vw);
+      height: clamp(128px, 23dvh, 210px);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      margin-bottom: 58px;
+      transition: height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, margin 0.4s ease;
+      overflow: hidden;
+    }
+
+    .code-panel.collapsed {
+      height: 0;
+      opacity: 0;
+      margin-bottom: 54px;
+      pointer-events: none;
+    }
+
+    .code-label {
+      font-family: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+      font-size: clamp(11px, 2.7vw, 13px);
+      letter-spacing: 0.04em;
+      color: rgba(245, 236, 238, 0.82);
+      padding: 0 4px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 6px;
+    }
+
+    .code-label span.dot {
+      color: rgba(243, 166, 180, 0.65);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+
+    .code-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.95) 68%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.95) 68%, rgba(0,0,0,0) 100%);
+    }
+
+    .code-track {
+      font-family: ui-monospace, "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
+      font-size: clamp(9.2px, 2.15vw, 11.2px);
+      line-height: 1.56;
+      color: rgba(212, 206, 214, 0.8);
+      white-space: pre;
+      will-change: transform;
+      padding-left: 2px;
+    }
+
+    .code-line {
+      display: flex;
+      gap: 12px;
+    }
+
+    .ln {
+      width: 26px;
+      text-align: right;
+      color: rgba(165, 148, 158, 0.42);
+      flex-shrink: 0;
+    }
+
+    .tk-kw  { color: #e29aad; }
+    .tk-fn  { color: #f0d0c2; }
+    .tk-num { color: #b7c9a3; }
+    .tk-str { color: #e6c49f; }
+    .tk-cm  { color: rgba(170, 152, 160, 0.48); font-style: italic; }
+    .tk-op  { color: rgba(226, 204, 212, 0.72); }
+
+    /* Compact translucent control bar */
+    .controls {
+      position: fixed;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65);
+    }
+
+    .ctrl-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(252, 226, 232, 0.85);
+      font-size: 13px;
+      font-family: ui-monospace, "SF Mono", "Menlo", monospace;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(243, 166, 180, 0.14);
+      color: #fff;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.92);
+    }
+
+    .ctrl-btn.active {
+      background: rgba(235, 128, 152, 0.24);
+      border-color: rgba(243, 166, 180, 0.45);
+      color: #fff2f5;
+    }
+
+    .ctrl-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(243, 166, 180, 0.2);
+    }
+
+    /* Bloom popover */
+    .bloom-pop {
+      position: fixed;
+      bottom: calc(max(10px, env(safe-area-inset-bottom)) + 50px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      z-index: 22;
+      background: rgba(18, 11, 14, 0.9);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      font-family: ui-monospace, "SF Mono", "Menlo", monospace;
+      font-size: 11px;
+      color: rgba(252, 224, 229, 0.85);
+    }
+
+    .bloom-pop.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .bloom-pop input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 132px;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(243, 166, 180, 0.28);
+      outline: none;
+    }
+
+    .bloom-pop input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f5a6b8;
+      box-shadow: 0 0 10px rgba(245, 166, 184, 0.7);
+      cursor: pointer;
+    }
+
+    /* Love letter modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-card {
+      position: relative;
+      width: min(410px, 100%);
+      padding: 30px 26px 26px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at top center, rgba(226, 118, 144, 0.14), rgba(14, 9, 11, 0.96) 62%);
+      border: 1px solid rgba(243, 166, 180, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(201, 93, 117, 0.14);
+      text-align: center;
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .letter-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 166, 180, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      color: #f4d3da;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .letter-eyebrow {
+      font-family: ui-monospace, "SF Mono", "Menlo", monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(243, 166, 180, 0.72);
+      margin-bottom: 12px;
+    }
+
+    .letter-title {
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(1.3rem, 5vw, 1.55rem);
+      color: #ffe4e9;
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    .letter-body {
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: rgba(245, 232, 235, 0.84);
+      margin-bottom: 18px;
+      min-height: 7.2em;
+    }
+
+    .type-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      margin-left: 2px;
+      vertical-align: -0.15em;
+      background: #f5a6b8;
+      box-shadow: 0 0 8px rgba(245, 166, 184, 0.75);
+      animation: caretBlink 0.85s steps(1, end) infinite;
+    }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .letter-sign {
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #f5a6b8;
+      letter-spacing: 0.04em;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.22); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.16); }
+      70% { transform: scale(1); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-height: 620px) {
+      .code-panel { height: 96px; margin-bottom: 38px; }
+      .dedication h1 { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop"></div>
+  <div class="backdrop-pulse" id="backdrop-pulse"></div>
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- Optional real audio track: place fall_love.mp3 next to index.html (falls back to built-in music box if missing) -->
+  <audio id="bg-audio" loop preload="auto" src="fall_love.mp3"></audio>
+
+  <!-- Liquid Glass Entry Screen Overlay -->
+  <div class="entry-overlay" id="entry-overlay" role="dialog" aria-modal="true" aria-label="Open gift">
+    <div class="entry-card">
+      <div class="entry-eyebrow">Since Feb 20, 2023</div>
+      <div class="entry-title">For my true &amp; only love, Naghm</div>
+      <button class="entry-btn" id="entry-btn" type="button">Open your gift, Naghm ❤️</button>
+      <div class="entry-note">Tap to bloom &amp; play music</div>
+    </div>
+  </div>
+
+  <main class="app">
+    <header class="dedication">
+      <h1>My true and only love; Naghm</h1>
+      <div class="subtitle">
+        <span>my Paradise</span>
+        <span class="heart-beat" id="secret-heart" aria-label="Secret heart">❤️</span>
+      </div>
+      <div class="date-counter" id="date-counter">Since Feb 20, 2023 · 0d · 00h · 00m · 00s together</div>
+    </header>
+
+    <section class="stage" id="stage" aria-label="Interactive 3D pixel tulip bouquet">
+      <canvas id="bouquet-canvas"></canvas>
+      <div class="drag-hint" id="drag-hint">Drag to rotate · Pinch or scroll to zoom</div>
+    </section>
+
+    <section class="code-panel" id="code-panel" aria-label="Tulip bouquet parametric code">
+      <div class="code-label">
+        <span>naghm.paradise</span>
+        <span class="dot">for_naghm.py</span>
+      </div>
+      <div class="code-viewport">
+        <div class="code-track" id="code-track"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="bloom-pop" id="bloom-pop">
+    <span>Bud</span>
+    <input type="range" id="bloom-slider" min="0" max="100" value="84" aria-label="Tulip bloom openness" />
+    <span>Bloom</span>
+  </div>
+
+  <div class="secret-footer" id="secret-footer" title="Tap gently">Made with all my heart for you — 20.02.2023</div>
+
+  <div class="wallpaper-signature" id="wallpaper-signature" aria-hidden="true">Naghm · 20.02.2023</div>
+
+  <nav class="controls" aria-label="Controls">
+    <button class="ctrl-btn active" id="btn-code" title="Toggle code panel">&lt;/&gt;</button>
+    <button class="ctrl-btn" id="btn-bloom" title="Adjust bloom openness">✿</button>
+    <button class="ctrl-btn" id="btn-palette" title="Switch bouquet palette">◐</button>
+    <button class="ctrl-btn" id="btn-replay" title="Replay petal assembly">↻</button>
+    <button class="ctrl-btn" id="btn-wallpaper" title="Wallpaper / screenshot mode">⤢</button>
+    <div class="ctrl-sep"></div>
+    <button class="ctrl-btn" id="btn-music" title="Play gentle music box">♪</button>
+    <button class="ctrl-btn" id="btn-letter" title="Open note for Naghm">✉</button>
+  </nav>
+
+  <div class="modal-backdrop" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+    <div class="letter-card">
+      <button class="letter-close" id="letter-close" aria-label="Close">×</button>
+      <div class="letter-eyebrow">For You, Always · Since Feb 20, 2023</div>
+      <h2 class="letter-title" id="letter-title">My true and only love; Naghm</h2>
+      <p class="letter-body" id="letter-body"></p>
+      <div class="letter-sign">always for you, Naghm ❤️</div>
+    </div>
+  </div>
+
+  <!-- Secret Easter Egg Modal (unlocked by tapping the heart or footer 3 times) -->
+  <div class="modal-backdrop" id="secret-modal" role="dialog" aria-modal="true" aria-labelledby="secret-title">
+    <div class="letter-card secret-card">
+      <button class="letter-close" id="secret-close" aria-label="Close">×</button>
+      <div class="letter-eyebrow">Our little secret</div>
+      <h2 class="letter-title" id="secret-title">Just between us, my Doctor</h2>
+      <p class="letter-body" style="min-height: auto;">
+        You actually found our hidden note. Thank you for being my quiet calm
+        in every loud day, my proudest smile, and the sweetest chapter since
+        February 20, 2023. No matter how many stars cross the sky, I would still
+        find my way straight back to you.
+        <br /><br />
+        And in the end, I love you, my first and only love. I wish for nothing
+        from this world except for us to be together again and stay by each
+        other's side for a lifetime, my love.
+      </p>
+      <div class="letter-sign">always for you, Naghm ❤️</div>
+    </div>
+  </div>
+
+  <div class="a2hs-hint" id="a2hs-hint" role="status" aria-live="polite">
+    <span>Tip: Add to Home Screen to keep this bouquet as an app ❤️</span>
+    <button class="a2hs-close" id="a2hs-close" type="button" aria-label="Dismiss tip">×</button>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ---------------------------------------------------------------
+         Live Time Counter Since February 20, 2023 (00:00:00)
+      --------------------------------------------------------------- */
+      const startEpoch = new Date(2023, 1, 20, 0, 0, 0).getTime();
+      const dateCounterEl = document.getElementById("date-counter");
+
+      function computeDaysTogether() {
+        const diffMs = Math.max(0, Date.now() - startEpoch);
+        return Math.floor(diffMs / 86400000);
+      }
+
+      const daysTogether = computeDaysTogether();
+      const formattedDays = daysTogether.toLocaleString("en-US");
+
+      function updateLiveCounter() {
+        if (!dateCounterEl) return;
+        const diffSec = Math.max(0, Math.floor((Date.now() - startEpoch) / 1000));
+        const d = Math.floor(diffSec / 86400);
+        const h = Math.floor((diffSec % 86400) / 3600);
+        const m = Math.floor((diffSec % 3600) / 60);
+        const s = diffSec % 60;
+        const pad = (n) => (n < 10 ? "0" + n : "" + n);
+        dateCounterEl.textContent = `${d.toLocaleString("en-US")}d · ${pad(h)}h · ${pad(m)}m · ${pad(s)}s together`;
+      }
+      updateLiveCounter();
+      setInterval(updateLiveCounter, 1000);
+
+      /* ---------------------------------------------------------------
+         Deterministic PRNG (Mulberry32) so the bouquet looks cohesive
+         and lush every single time it opens
+      --------------------------------------------------------------- */
+      function createRng(seed) {
+        let a = seed >>> 0;
+        return function rand() {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp((x - e0) / (e1 - e0), 0, 1);
+        return t * t * (3 - 2 * t);
+      };
+
+      /* Lagrange polynomial interpolation through the exact 5 knots from the video */
+      const KNOTS = [0.04, 0.21, 0.42, 0.75, 1.0];
+      const CLOSED_PROF = [0.04, 0.25, 0.35, 0.27, 0.08];
+      const OPENED_BASE = [0.04, 0.23, 0.43, 0.43, 0.35];
+
+      function lagrangeEval(xs, ys, x) {
+        let sum = 0;
+        const n = xs.length;
+        for (let i = 0; i < n; i++) {
+          let prod = ys[i];
+          const xi = xs[i];
+          for (let j = 0; j < n; j++) {
+            if (i !== j) prod *= (x - xs[j]) / (xi - xs[j]);
+          }
+          sum += prod;
+        }
+        return sum;
+      }
+
+      function normalize3(x, y, z) {
+        const len = Math.hypot(x, y, z) || 1;
+        return [x / len, y / len, z / len];
+      }
+
+      function cross3(a, b) {
+        return [
+          a[1] * b[2] - a[2] * b[1],
+          a[2] * b[0] - a[0] * b[2],
+          a[0] * b[1] - a[1] * b[0]
+        ];
+      }
+
+      /* Build orthonormal frame aligned with tulip axis */
+      function flowerFrame(axis, twistAngle) {
+        const up = normalize3(axis[0], axis[1], axis[2]);
+        const ref = Math.abs(up[2]) < 0.85 ? [0, 0, 1] : [1, 0, 0];
+        let right = normalize3(...cross3(ref, up));
+        let fwd = normalize3(...cross3(up, right));
+        const ct = Math.cos(twistAngle);
+        const st = Math.sin(twistAngle);
+        const rx = right[0] * ct + fwd[0] * st;
+        const ry = right[1] * ct + fwd[1] * st;
+        const rz = right[2] * ct + fwd[2] * st;
+        const fx = -right[0] * st + fwd[0] * ct;
+        const fy = -right[1] * st + fwd[1] * ct;
+        const fz = -right[2] * st + fwd[2] * ct;
+        return { right: [rx, ry, rz], up, fwd: [fx, fy, fz] };
+      }
+
+      /* ---------------------------------------------------------------
+         4 Switchable Tulip Color Themes (Instant & Zero-Lag)
+      --------------------------------------------------------------- */
+      const PALETTE_THEMES = [
+        {
+          name: "Classic Blush Pink",
+          glow: "radial-gradient(ellipse 64% 46% at 50% 39%, rgba(210, 74, 102, 0.34) 0%, rgba(90, 22, 38, 0.12) 48%, rgba(0, 0, 0, 0) 78%)",
+          palettes: [
+            { deep: [156, 40, 68], pink: [234, 114, 136], pale: [252, 214, 220], base: [232, 214, 190], anther: [60, 28, 44], pistil: [224, 232, 178] },
+            { deep: [172, 48, 66], pink: [244, 132, 142], pale: [254, 226, 222], base: [238, 220, 196], anther: [64, 30, 44], pistil: [226, 235, 182] },
+            { deep: [132, 34, 62], pink: [218, 96, 126],  pale: [248, 198, 212], base: [222, 204, 188], anther: [52, 24, 38], pistil: [216, 226, 174] },
+            { deep: [164, 56, 82], pink: [242, 146, 162], pale: [255, 236, 238], base: [236, 224, 204], anther: [58, 26, 42], pistil: [228, 236, 188] }
+          ]
+        },
+        {
+          name: "Crimson Velvet",
+          glow: "radial-gradient(ellipse 64% 46% at 50% 39%, rgba(188, 28, 48, 0.38) 0%, rgba(74, 10, 18, 0.14) 48%, rgba(0, 0, 0, 0) 78%)",
+          palettes: [
+            { deep: [92, 10, 24],  pink: [168, 24, 46],   pale: [232, 92, 110],  base: [198, 152, 146], anther: [42, 12, 20], pistil: [226, 212, 168] },
+            { deep: [110, 14, 28], pink: [188, 32, 52],   pale: [240, 108, 118], base: [208, 164, 152], anther: [48, 14, 22], pistil: [230, 218, 172] },
+            { deep: [78, 8, 22],   pink: [148, 20, 44],   pale: [218, 78, 102],  base: [186, 142, 138], anther: [36, 10, 18], pistil: [218, 204, 160] },
+            { deep: [104, 16, 32], pink: [178, 30, 56],   pale: [236, 114, 128], base: [204, 158, 150], anther: [44, 12, 22], pistil: [228, 216, 170] }
+          ]
+        },
+        {
+          name: "Pearl Ivory White",
+          glow: "radial-gradient(ellipse 64% 46% at 50% 39%, rgba(232, 222, 210, 0.26) 0%, rgba(120, 110, 102, 0.09) 48%, rgba(0, 0, 0, 0) 78%)",
+          palettes: [
+            { deep: [194, 180, 172], pink: [232, 222, 214], pale: [255, 252, 248], base: [222, 218, 192], anther: [86, 72, 62], pistil: [216, 224, 168] },
+            { deep: [202, 186, 176], pink: [238, 228, 218], pale: [255, 253, 250], base: [228, 222, 196], anther: [92, 76, 66], pistil: [222, 228, 174] },
+            { deep: [184, 172, 168], pink: [226, 218, 212], pale: [252, 249, 246], base: [214, 212, 188], anther: [78, 66, 58], pistil: [212, 220, 164] },
+            { deep: [198, 182, 178], pink: [236, 226, 222], pale: [255, 250, 248], base: [224, 220, 194], anther: [88, 72, 64], pistil: [220, 226, 172] }
+          ]
+        },
+        {
+          name: "Soft Lavender",
+          glow: "radial-gradient(ellipse 64% 46% at 50% 39%, rgba(164, 118, 212, 0.34) 0%, rgba(68, 42, 98, 0.12) 48%, rgba(0, 0, 0, 0) 78%)",
+          palettes: [
+            { deep: [108, 64, 146], pink: [182, 138, 216], pale: [238, 220, 252], base: [222, 212, 206], anther: [56, 32, 76], pistil: [224, 232, 182] },
+            { deep: [122, 72, 158], pink: [194, 148, 224], pale: [244, 228, 254], base: [228, 218, 210], anther: [62, 36, 82], pistil: [226, 234, 186] },
+            { deep: [96, 56, 134],  pink: [168, 126, 204], pale: [230, 210, 246], base: [214, 206, 200], anther: [48, 28, 68], pistil: [218, 226, 178] },
+            { deep: [116, 68, 150], pink: [188, 144, 220], pale: [242, 224, 252], base: [224, 214, 208], anther: [58, 34, 78], pistil: [228, 236, 188] }
+          ]
+        }
+      ];
+
+      let activeThemeIdx = 0;
+      let PALETTES = PALETTE_THEMES[0].palettes;
+      const backdropPulseEl = document.getElementById("backdrop-pulse");
+      let glowPulseLevel = 0;
+
+      /* ---------------------------------------------------------------
+         Bouquet Specification: 18 lush tulips fanning in 3 overlapping tiers
+      --------------------------------------------------------------- */
+      const TULIP_SPECS = [
+        // Back crown row (4 tall blooms framing the top dome)
+        { x: -0.50, y: 1.00, z: -0.22, ax: -0.44, ay: 0.90, az:  0.14, size: 1.06, loose: 0.62, pal: 0, twist: 0.3 },
+        { x: -0.17, y: 1.14, z: -0.18, ax: -0.14, ay: 0.98, az:  0.18, size: 1.12, loose: 0.72, pal: 1, twist: 1.1 },
+        { x:  0.18, y: 1.13, z: -0.19, ax:  0.14, ay: 0.97, az:  0.17, size: 1.10, loose: 0.68, pal: 3, twist: 2.0 },
+        { x:  0.52, y: 0.99, z: -0.21, ax:  0.46, ay: 0.88, az:  0.15, size: 1.05, loose: 0.64, pal: 2, twist: 0.8 },
+
+        // Upper-middle arc (5 plush tulips showing crisp profiles & open cups)
+        { x: -0.74, y: 0.80, z: -0.05, ax: -0.68, ay: 0.72, az:  0.22, size: 1.00, loose: 0.58, pal: 2, twist: 1.7 },
+        { x: -0.36, y: 0.90, z:  0.04, ax: -0.30, ay: 0.88, az:  0.34, size: 1.12, loose: 0.78, pal: 1, twist: 0.5 },
+        { x:  0.00, y: 0.94, z:  0.06, ax:  0.02, ay: 0.90, az:  0.38, size: 1.18, loose: 0.84, pal: 0, twist: 2.5 },
+        { x:  0.38, y: 0.90, z:  0.03, ax:  0.32, ay: 0.87, az:  0.33, size: 1.12, loose: 0.76, pal: 3, twist: 1.3 },
+        { x:  0.76, y: 0.79, z: -0.06, ax:  0.70, ay: 0.70, az:  0.20, size: 1.00, loose: 0.56, pal: 0, twist: 2.9 },
+
+        // Front-hero layer (5 fuller blooms angled forward toward the viewer)
+        { x: -0.58, y: 0.66, z:  0.20, ax: -0.52, ay: 0.68, az:  0.50, size: 1.04, loose: 0.66, pal: 3, twist: 0.2 },
+        { x: -0.26, y: 0.70, z:  0.31, ax: -0.20, ay: 0.72, az:  0.60, size: 1.14, loose: 0.82, pal: 0, twist: 1.9 },
+        { x:  0.04, y: 0.69, z:  0.34, ax:  0.05, ay: 0.74, az:  0.58, size: 1.15, loose: 0.85, pal: 2, twist: 0.7 },
+        { x:  0.32, y: 0.71, z:  0.29, ax:  0.26, ay: 0.72, az:  0.56, size: 1.12, loose: 0.78, pal: 1, twist: 2.3 },
+        { x:  0.60, y: 0.65, z:  0.19, ax:  0.56, ay: 0.68, az:  0.48, size: 1.03, loose: 0.64, pal: 0, twist: 1.2 },
+
+        // Lower framing blooms tucked beside leaves & paper rim (4 buds)
+        { x: -0.88, y: 0.58, z:  0.08, ax: -0.80, ay: 0.52, az:  0.32, size: 0.96, loose: 0.48, pal: 1, twist: 2.1 },
+        { x: -0.42, y: 0.51, z:  0.36, ax: -0.34, ay: 0.62, az:  0.66, size: 0.98, loose: 0.56, pal: 2, twist: 0.9 },
+        { x:  0.44, y: 0.50, z:  0.34, ax:  0.38, ay: 0.60, az:  0.64, size: 0.98, loose: 0.54, pal: 3, twist: 1.6 },
+        { x:  0.88, y: 0.56, z:  0.07, ax:  0.82, ay: 0.50, az:  0.30, size: 0.96, loose: 0.46, pal: 2, twist: 0.4 }
+      ];
+
+      let staticCount = 0;
+      let tulipStartIdx = 0;
+      let totalPoints = 0;
+
+      let px, py, pz, pnx, pny, pnz, pr, pg, pb, ptag, pdelay, ox, oy, oz;
+
+      function allocateAndBuild(bloomFactor) {
+        const rng = createRng(20261223);
+        const pts = [];
+
+        const pushPt = (x, y, z, nx, ny, nz, r, g, b, tag, delay, sx, sy, sz) => {
+          const j = (rng() - 0.5) * 8;
+          pts.push(
+            x, y, z, nx, ny, nz,
+            clamp(r + j, 0, 255),
+            clamp(g + j, 0, 255),
+            clamp(b + j, 0, 255),
+            tag, delay, sx, sy, sz
+          );
+        };
+
+        /* -----------------------------------------------------------
+           1. PLEATED KRAFT-CHAMPAGNE WRAPPING PAPER (tag = 0)
+        ----------------------------------------------------------- */
+        const waistY = -0.32;
+        const skirtH = 0.90;
+        const skirtV = 48;
+        const skirtU = 148;
+        for (let iv = 0; iv <= skirtV; iv++) {
+          const v = iv / skirtV;
+          const yBase = waistY - (1 - v) * skirtH;
+          const rBase = lerp(0.58, 0.215, Math.pow(v, 0.72));
+          for (let iu = 0; iu < skirtU; iu++) {
+            const ang = (iu / skirtU) * Math.PI * 2;
+            const pleatAmp = lerp(0.068, 0.016, v);
+            const pleat =
+              pleatAmp * Math.sin(ang * 9 + 0.35) +
+              pleatAmp * 0.48 * Math.cos(ang * 14 - 0.9);
+            const edgeWave = (1 - v) * 0.055 * Math.sin(ang * 7 + 0.5);
+            const zSquash = 0.80;
+            const rad = rBase + pleat;
+            const x = Math.cos(ang) * rad;
+            const z = Math.sin(ang) * rad * zSquash;
+            const y = yBase + edgeWave;
+
+            const dPleat =
+              pleatAmp * 9 * Math.cos(ang * 9 + 0.35) -
+              pleatAmp * 0.48 * 14 * Math.sin(ang * 14 - 0.9);
+            const tx = -Math.sin(ang) * rad + Math.cos(ang) * dPleat;
+            const tz = (Math.cos(ang) * rad + Math.sin(ang) * dPleat) * zSquash;
+            const [nx, ny, nz] = normalize3(tz, -0.30, -tx);
+
+            const foldTone = smoothstep(-0.07, 0.07, pleat / Math.max(0.018, pleatAmp) * 0.065);
+            const kraftGrain = (rng() - 0.5) * 14;
+            let r = lerp(128, 224, foldTone) + kraftGrain;
+            let g = lerp(100, 198, foldTone) + kraftGrain * 0.85;
+            let b = lerp(82, 172, foldTone) + kraftGrain * 0.72;
+
+            if (v < 0.05) {
+              r += 18; g += 15; b += 12;
+            }
+            const waistAO = smoothstep(0.82, 1.0, v) * 0.28;
+            r *= (1 - waistAO); g *= (1 - waistAO); b *= (1 - waistAO);
+
+            pushPt(
+              x, y, z, nx, ny, nz, r, g, b,
+              0, 0.02 + v * 0.14 + rng() * 0.05,
+              0, -0.55 - rng() * 0.4, 0
+            );
+          }
+        }
+
+        // Upper back pleated fan collar
+        const collarV = 62;
+        const collarU = 156;
+        for (let iv = 0; iv <= collarV; iv++) {
+          const v = iv / collarV;
+          for (let iu = 0; iu <= collarU; iu++) {
+            const frac = iu / collarU;
+            const ang = lerp(0.18, Math.PI - 0.18, frac) * -1;
+            const wingL = Math.exp(-Math.pow((frac - 0.16) / 0.20, 2));
+            const wingR = Math.exp(-Math.pow((frac - 0.84) / 0.20, 2));
+            const midPeak = Math.exp(-Math.pow((frac - 0.50) / 0.26, 2));
+            const maxH = 0.88 + 0.34 * (wingL + wingR) + 0.20 * midPeak;
+            const y = waistY + v * maxH;
+
+            const rBase = lerp(0.22, 0.96 + 0.14 * (wingL + wingR), Math.pow(v, 0.86));
+            const pleatAmp = lerp(0.015, 0.082, v);
+            const pleat =
+              pleatAmp * Math.sin(frac * Math.PI * 10 + 0.4) +
+              pleatAmp * 0.42 * Math.cos(frac * Math.PI * 15 - 0.6);
+            const zSquash = 0.56 + 0.14 * v;
+            const rad = rBase + pleat;
+
+            const x = Math.cos(ang) * rad;
+            const z = Math.sin(ang) * rad * zSquash - v * 0.16;
+
+            const dPleat = pleatAmp * Math.cos(frac * Math.PI * 10 + 0.4) * 5;
+            const [nx, ny, nz] = normalize3(-Math.cos(ang) * 0.35 + dPleat * 0.4, 0.25, 0.88);
+
+            const ridge = smoothstep(-0.075, 0.075, pleat / Math.max(0.015, pleatAmp) * 0.065);
+            const innerDark = smoothstep(0.15, 0.88, v);
+            let r = lerp(110, 214, ridge) * lerp(0.76, 1.0, innerDark);
+            let g = lerp(84, 188, ridge) * lerp(0.74, 1.0, innerDark);
+            let b = lerp(68, 162, ridge) * lerp(0.72, 1.0, innerDark);
+
+            if (v > 0.945) {
+              r = lerp(r, 238, 0.65);
+              g = lerp(g, 218, 0.65);
+              b = lerp(b, 196, 0.65);
+            }
+            pushPt(
+              x, y, z, nx, ny, nz, r, g, b,
+              0, 0.06 + v * 0.16 + rng() * 0.05,
+              x * 0.4, 0.2 + rng() * 0.3, -0.45
+            );
+          }
+        }
+
+        // Left & Right diagonal overlapping front paper flaps
+        const addFrontFlap = (side) => {
+          const fv = 44;
+          const fu = 62;
+          for (let iv = 0; iv <= fv; iv++) {
+            const v = iv / fv;
+            for (let iu = 0; iu <= fu; iu++) {
+              const u = iu / fu;
+              const topH = lerp(0.76, 0.56, u) + (side > 0 ? 0.04 * u : -0.02 * u);
+              const y = waistY + v * topH;
+
+              const angStart = side < 0 ? Math.PI * 1.04 : -0.04;
+              const angEnd = side < 0 ? Math.PI * 0.39 : Math.PI * 0.61;
+              const ang = lerp(angStart, angEnd, u);
+
+              const rBase = lerp(0.225, 0.80, Math.pow(v, 0.84));
+              const pleatAmp = lerp(0.014, 0.054, v);
+              const pleat =
+                pleatAmp * Math.sin(u * Math.PI * 6 + side * 0.5) +
+                pleatAmp * 0.35 * Math.cos(u * Math.PI * 11);
+              const rad = rBase + pleat + (side > 0 ? 0.018 * u : 0.0) * v;
+              const zLayer = side > 0 ? 0.026 : 0.0;
+              const x = Math.cos(ang) * rad;
+              const z = Math.sin(ang) * rad * 0.78 + zLayer;
+
+              const ridge = smoothstep(-0.05, 0.05, pleat / Math.max(0.014, pleatAmp) * 0.045);
+              const [nx, ny, nz] = normalize3(
+                Math.cos(ang) * 0.85 + Math.cos(u * Math.PI * 6) * 0.25,
+                0.22,
+                Math.sin(ang) * 0.75 + 0.32
+              );
+
+              let r = lerp(138, 232, ridge);
+              let g = lerp(108, 206, ridge);
+              let b = lerp(88, 178, ridge);
+
+              if (v > 0.94 || u > 0.94) {
+                r = lerp(r, 246, 0.58);
+                g = lerp(g, 226, 0.58);
+                b = lerp(b, 204, 0.58);
+              }
+              const waistAO = smoothstep(0.18, 0.0, v) * 0.26;
+              r *= (1 - waistAO); g *= (1 - waistAO); b *= (1 - waistAO);
+
+              pushPt(
+                x, y, z, nx, ny, nz, r, g, b,
+                0, 0.08 + v * 0.14 + rng() * 0.04,
+                side * 0.45, -0.25, 0.5
+              );
+            }
+          }
+        };
+        addFrontFlap(-1);
+        addFrontFlap(1);
+
+        // Recessed shadow core
+        for (let i = 0; i < 650; i++) {
+          const v = rng();
+          const ang = lerp(-0.2, Math.PI + 0.2, rng());
+          const rCore = lerp(0.14, 0.54, v);
+          const x = Math.cos(ang) * rCore;
+          const y = waistY + 0.04 + v * 0.58;
+          const z = -Math.sin(ang) * rCore * 0.35 - 0.02;
+          pushPt(x, y, z, 0, 0.3, 1, 54, 38, 30, 0, 0.05, 0, 0, 0);
+        }
+
+        /* -----------------------------------------------------------
+           2. DUSTY-ROSE SATIN RIBBON BAND, BOW & TAILS (tag = 0)
+        ----------------------------------------------------------- */
+        const bandH = 14;
+        const bandU = 112;
+        for (let iv = 0; iv <= bandH; iv++) {
+          const v = iv / bandH;
+          const y = waistY - 0.068 + v * 0.136;
+          for (let iu = 0; iu < bandU; iu++) {
+            const ang = (iu / bandU) * Math.PI * 2;
+            const gather = 0.012 * Math.sin(ang * 9 + 0.35);
+            const rBand = 0.238 + gather + Math.sin(v * Math.PI) * 0.014;
+            const x = Math.cos(ang) * rBand;
+            const z = Math.sin(ang) * rBand * 0.84;
+            const [nx, ny, nz] = normalize3(Math.cos(ang), (v - 0.5) * 0.6, Math.sin(ang) * 0.9);
+            const sheen = Math.pow(Math.sin(v * Math.PI), 0.7);
+            const r = lerp(152, 228, sheen);
+            const g = lerp(94, 158, sheen);
+            const b = lerp(104, 166, sheen);
+            pushPt(x, y, z, nx, ny, nz, r, g, b, 0, 0.18 + rng() * 0.06, 0, 0, 0.55);
+          }
+        }
+
+        // Center bow knot
+        for (let iu = 0; iu <= 16; iu++) {
+          const u = (iu / 16) * 2 - 1;
+          for (let iv = 0; iv <= 16; iv++) {
+            const v = (iv / 16) * 2 - 1;
+            const puff = Math.sqrt(Math.max(0, 1 - 0.55 * u * u - 0.55 * v * v));
+            const x = u * 0.066;
+            const y = waistY + v * 0.064;
+            const z = 0.228 + puff * 0.056;
+            const [nx, ny, nz] = normalize3(u * 0.7, v * 0.7, 1.0);
+            const sheen = puff;
+            const r = lerp(158, 240, sheen);
+            const g = lerp(102, 174, sheen);
+            const b = lerp(112, 180, sheen);
+            pushPt(x, y, z, nx, ny, nz, r, g, b, 0, 0.22 + rng() * 0.05, 0, 0, 0.7);
+          }
+        }
+
+        // Bow loops
+        for (const side of [-1, 1]) {
+          const nT = 56;
+          const nW = 14;
+          for (let it = 0; it <= nT; it++) {
+            const t = (it / nT) * Math.PI * 2;
+            const loopX = side * (0.045 + 0.155 * (1 - Math.cos(t)));
+            const loopY = waistY + 0.088 * Math.sin(t) * (0.55 + 0.45 * (1 - Math.cos(t)) * 0.5);
+            const loopZ = 0.22 + 0.048 * Math.sin(t * 0.5) - 0.03 * (1 - Math.cos(t));
+            for (let iw = 0; iw <= nW; iw++) {
+              const w = (iw / nW) * 2 - 1;
+              const width = lerp(0.038, 0.058, 0.5 - 0.5 * Math.cos(t));
+              const x = loopX;
+              const y = loopY + w * width * 0.42;
+              const z = loopZ + w * width;
+              const [nx, ny, nz] = normalize3(
+                side * (0.45 + 0.3 * Math.cos(t)),
+                Math.sin(t) * 0.7,
+                0.75 + 0.25 * w
+              );
+              const outerHighlight = smoothstep(-0.3, 0.85, Math.sin(t) * 0.5 + 0.5 * (1 - Math.abs(w)));
+              const r = lerp(142, 238, outerHighlight);
+              const g = lerp(84, 172, outerHighlight);
+              const b = lerp(94, 178, outerHighlight);
+              pushPt(x, y, z, nx, ny, nz, r, g, b, 0, 0.24 + rng() * 0.06, side * 0.5, 0, 0.65);
+            }
+          }
+        }
+
+        // Flowing dovetail ribbon tails
+        for (const side of [-1, 1]) {
+          const tSteps = 54;
+          const wSteps = 16;
+          for (let it = 0; it <= tSteps; it++) {
+            const s = it / tSteps;
+            const cx = side * (0.045 + 0.30 * Math.pow(s, 1.05) + 0.035 * Math.sin(s * 5.2));
+            const cy = waistY - 0.045 - s * 0.50;
+            const yFrac = clamp((cy - (waistY - skirtH)) / skirtH, 0, 1);
+            const rSkirtHere = lerp(0.58, 0.215, Math.pow(yFrac, 0.72)) + 0.06;
+            const cz = Math.sqrt(Math.max(0.025, rSkirtHere * rSkirtHere - cx * cx)) * 0.83 + 0.045 + 0.022 * Math.sin(s * 4.5 + 0.3);
+            const halfW = lerp(0.034, 0.056, s);
+            for (let iw = 0; iw <= wSteps; iw++) {
+              const w = (iw / wSteps) * 2 - 1;
+              if (s > 1 - 0.14 * (1 - Math.abs(w))) continue;
+              const x = cx + w * halfW * 0.92;
+              const y = cy + w * halfW * 0.26 * side;
+              const z = cz + Math.cos(w * 1.4) * 0.012;
+              const [nx, ny, nz] = normalize3(side * 0.35 + w * 0.25, 0.12, 0.92);
+              const sheen = 0.5 + 0.5 * Math.sin(s * 6.5 - 0.4) * (1 - Math.abs(w) * 0.45);
+              const r = lerp(146, 234, sheen);
+              const g = lerp(88, 168, sheen);
+              const b = lerp(98, 174, sheen);
+              pushPt(x, y, z, nx, ny, nz, r, g, b, 0, 0.26 + s * 0.1 + rng() * 0.04, side * 0.3, -0.4, 0.7);
+            }
+          }
+        }
+
+        /* -----------------------------------------------------------
+           3. CURVED SAGE STEMS & CONCAVE V-CREASED LEAVES (tag = 1)
+        ----------------------------------------------------------- */
+        for (let i = 0; i < TULIP_SPECS.length; i++) {
+          const t = TULIP_SPECS[i];
+          const steps = 38;
+          const baseX = t.x * 0.18;
+          const baseY = waistY + 0.04;
+          const baseZ = t.z * 0.16;
+          for (let is = 0; is <= steps; is++) {
+            const s = is / steps;
+            const sx = lerp(baseX, t.x, Math.pow(s, 0.88));
+            const sy = lerp(baseY, t.y - 0.02, s);
+            const sz = lerp(baseZ, t.z, Math.pow(s, 0.9));
+            const rad = 0.019;
+            for (let ia = 0; ia < 8; ia++) {
+              const ang = (ia / 8) * Math.PI * 2;
+              const nx = Math.cos(ang);
+              const nz = Math.sin(ang);
+              const gBase = lerp(66, 118, s);
+              pushPt(
+                sx + nx * rad, sy, sz + nz * rad,
+                nx, 0.1, nz,
+                gBase * 0.74, gBase * 1.02, gBase * 0.56,
+                1, 0.18 + s * 0.18 + rng() * 0.04,
+                0, 0.4, 0
+              );
+            }
+          }
+        }
+
+        const addLeaf = (baseX, baseY, baseZ, yaw, lean, len, maxW, curl, toneShift) => {
+          const ns = 38;
+          const nu = 16;
+          const cy = Math.cos(yaw), sy = Math.sin(yaw);
+          for (let is = 0; is <= ns; is++) {
+            const s = is / ns;
+            const width = maxW * Math.sin(Math.pow(s, 0.72) * Math.PI);
+            const along = len * s;
+            const rOut = Math.sin(lean) * along + curl * s * s;
+            const yOff = Math.cos(lean) * along - curl * 0.55 * s * s;
+            for (let iu = 0; iu <= nu; iu++) {
+              const u = (iu / nu) * 2 - 1;
+              const crease = Math.abs(u) * 0.042 * Math.sin(s * Math.PI);
+              const lx = u * width;
+              const lz = rOut + crease;
+              const wx = baseX + lx * cy + lz * sy;
+              const wy = baseY + yOff;
+              const wz = baseZ - lx * sy + lz * cy;
+
+              const [nx, ny, nz] = normalize3(
+                sy * 0.65 + u * 0.42 * cy,
+                0.55 + (1 - s) * 0.25,
+                cy * 0.65 - u * 0.42 * sy
+              );
+              const shade = (0.58 + 0.42 * s) * (0.80 + 0.20 * (1 - Math.abs(u))) * toneShift;
+              let r = lerp(42, 102, shade);
+              let g = lerp(64, 134, shade);
+              let b = lerp(38, 78, shade);
+              if (Math.abs(u) < 0.16) {
+                r += 14; g += 18; b += 10;
+              }
+              pushPt(
+                wx, wy, wz, nx, ny, nz, r, g, b,
+                1, 0.24 + s * 0.18 + rng() * 0.05,
+                sy * 0.5, 0.55, cy * 0.4
+              );
+            }
+          }
+        };
+
+        const leafDefs = [
+          [-0.24, 0.04, 0.06, -1.42, 0.72, 1.06, 0.135, 0.18, 0.96],
+          [-0.22, 0.12, 0.12, -1.16, 0.64, 0.98, 0.130, 0.16, 1.04],
+          [-0.18, 0.16, 0.18, -0.82, 0.58, 0.88, 0.120, 0.14, 0.90],
+          [ 0.24, 0.04, 0.05,  1.42, 0.74, 1.08, 0.135, 0.18, 0.98],
+          [ 0.22, 0.12, 0.12,  1.16, 0.65, 0.98, 0.130, 0.16, 1.05],
+          [ 0.18, 0.16, 0.18,  0.80, 0.58, 0.86, 0.120, 0.14, 0.92],
+          [-0.12, 0.08, 0.20, -0.44, 0.70, 0.76, 0.115, 0.15, 1.02],
+          [ 0.00, 0.06, 0.21,  0.02, 0.68, 0.72, 0.115, 0.16, 0.94],
+          [ 0.12, 0.08, 0.20,  0.46, 0.70, 0.76, 0.115, 0.15, 1.00],
+          [-0.28, 0.22, -0.08, -2.18, 0.52, 1.18, 0.128, 0.12, 0.84],
+          [-0.16, 0.26, -0.14, -2.55, 0.42, 1.24, 0.132, 0.10, 0.88],
+          [ 0.02, 0.28, -0.18,  3.08, 0.38, 1.28, 0.135, 0.09, 0.82],
+          [ 0.18, 0.26, -0.14,  2.52, 0.44, 1.22, 0.132, 0.10, 0.86],
+          [ 0.30, 0.22, -0.07,  2.14, 0.54, 1.18, 0.128, 0.12, 0.84],
+          [-0.36, 0.36, 0.06, -0.95, 0.50, 0.66, 0.095, 0.09, 0.95],
+          [-0.18, 0.38, 0.16, -0.35, 0.48, 0.60, 0.090, 0.08, 1.06],
+          [ 0.16, 0.38, 0.16,  0.38, 0.48, 0.60, 0.090, 0.08, 1.02],
+          [ 0.36, 0.36, 0.05,  0.96, 0.50, 0.66, 0.095, 0.09, 0.92],
+          [-0.48, 0.32, -0.02, -1.72, 0.68, 0.84, 0.112, 0.14, 0.96],
+          [ 0.48, 0.32, -0.02,  1.72, 0.68, 0.84, 0.112, 0.14, 0.98],
+          [-0.08, 0.22, -0.04, -0.62, 0.44, 0.94, 0.110, 0.10, 0.88],
+          [ 0.09, 0.22, -0.04,  0.64, 0.44, 0.94, 0.110, 0.10, 0.90]
+        ];
+        for (const ld of leafDefs) addLeaf(...ld);
+
+        staticCount = pts.length / 14;
+        tulipStartIdx = staticCount;
+
+        /* -----------------------------------------------------------
+           4. 18 VARIEGATED PARAMETRIC TULIPS
+        ----------------------------------------------------------- */
+        appendTulipPoints(pts, bloomFactor, createRng(777888));
+
+        totalPoints = pts.length / 14;
+        px = new Float32Array(totalPoints);
+        py = new Float32Array(totalPoints);
+        pz = new Float32Array(totalPoints);
+        pnx = new Float32Array(totalPoints);
+        pny = new Float32Array(totalPoints);
+        pnz = new Float32Array(totalPoints);
+        pr = new Float32Array(totalPoints);
+        pg = new Float32Array(totalPoints);
+        pb = new Float32Array(totalPoints);
+        ptag = new Uint8Array(totalPoints);
+        pdelay = new Float32Array(totalPoints);
+        ox = new Float32Array(totalPoints);
+        oy = new Float32Array(totalPoints);
+        oz = new Float32Array(totalPoints);
+
+        for (let i = 0; i < totalPoints; i++) {
+          const k = i * 14;
+          px[i] = pts[k];
+          py[i] = pts[k + 1];
+          pz[i] = pts[k + 2];
+          pnx[i] = pts[k + 3];
+          pny[i] = pts[k + 4];
+          pnz[i] = pts[k + 5];
+          pr[i] = pts[k + 6];
+          pg[i] = pts[k + 7];
+          pb[i] = pts[k + 8];
+          ptag[i] = pts[k + 9];
+          pdelay[i] = pts[k + 10];
+          ox[i] = pts[k + 11];
+          oy[i] = pts[k + 12];
+          oz[i] = pts[k + 13];
+        }
+      }
+
+      function appendTulipPoints(pts, bloomFactor, rng) {
+        const TULIP_H = 0.44;
+        const FLIP_W = 0.34;
+        const NS = 22;
+        const NU = 17;
+
+        const pushPt = (x, y, z, nx, ny, nz, r, g, b, tag, delay, sx, sy, sz) => {
+          pts.push(
+            x, y, z, nx, ny, nz,
+            clamp(r, 0, 255),
+            clamp(g, 0, 255),
+            clamp(b, 0, 255),
+            tag, delay, sx, sy, sz
+          );
+        };
+
+        for (let ti = 0; ti < TULIP_SPECS.length; ti++) {
+          const spec = TULIP_SPECS[ti];
+          const pal = PALETTES[spec.pal];
+          const fr = flowerFrame([spec.ax, spec.ay, spec.az], spec.twist);
+          const loose = clamp(spec.loose * bloomFactor + 0.08, 0.04, 1.05);
+          const openedProf = CLOSED_PROF.map((c, idx) => c + loose * (OPENED_BASE[idx] - c));
+          const tulipBaseDelay = 0.36 + (ti / TULIP_SPECS.length) * 0.44;
+
+          for (let petal = 0; petal < 6; petal++) {
+            const outer = petal >= 3;
+            const turn = (rng() - 0.5) * 0.30;
+            const tall = 0.93 + rng() * 0.14;
+            const lean = 0.03 + rng() * 0.06;
+            const wave = rng() * Math.PI * 2;
+            const angle = (petal / 6) * Math.PI * 2 + (outer ? 0 : 0.06) + turn * 0.35;
+            const ca = Math.cos(angle);
+            const sa = Math.sin(angle);
+            const radialX = fr.right[0] * ca + fr.fwd[0] * sa;
+            const radialY = fr.right[1] * ca + fr.fwd[1] * sa;
+            const radialZ = fr.right[2] * ca + fr.fwd[2] * sa;
+            const tangX = -fr.right[0] * sa + fr.fwd[0] * ca;
+            const tangY = -fr.right[1] * sa + fr.fwd[1] * ca;
+            const tangZ = -fr.right[2] * sa + fr.fwd[2] * ca;
+
+            const drops = [];
+            if (outer) {
+              for (let d = 0; d < 3; d++) {
+                drops.push({
+                  s: 0.28 + rng() * 0.54,
+                  u: (rng() - 0.5) * 1.25,
+                  r: 0.035 + rng() * 0.038
+                });
+              }
+            }
+
+            const profileR = new Float32Array(NS + 1);
+            for (let is = 0; is <= NS; is++) {
+              const s = is / NS;
+              const rawR = Math.max(0.015, lagrangeEval(KNOTS, openedProf, s)) * FLIP_W;
+              profileR[is] = (rawR * (outer ? 1.07 : 0.93)) + (outer ? 0.011 : 0.0);
+            }
+
+            for (let is = 0; is <= NS; is++) {
+              const s = is / NS;
+              const outline =
+                Math.pow(Math.max(0.001, Math.sin(Math.PI * (0.35 + 0.62 * s))), 0.65) *
+                Math.pow(Math.max(0.001, 1 - Math.pow(s, 6)), 0.5);
+              const flare = 0.045 * loose * s * s;
+              const hLocal = TULIP_H * tall * s * (outer ? 1.03 : 0.99) - 0.055 * flare * s * s;
+              const border =
+                0.79 +
+                0.07 * Math.sin(17 * s + wave) +
+                0.05 * Math.sin(21 * s + 2 * wave) -
+                0.38 * smoothstep(0.55, 1.0, s);
+
+              for (let iu = 0; iu <= NU; iu++) {
+                const u = (iu / NU) * 2 - 1;
+                const uAbs = Math.abs(u);
+                const cupU = u * outline;
+                const veinRip = 0.009 * Math.cos(u * 11) * Math.sin(Math.PI * s);
+                const tipCurl = 0.012 * Math.sin(5 * u + wave) * uAbs + 0.04 * flare * (1 - u * u) * s;
+                const rLocal =
+                  profileR[is] +
+                  lean * flare * s * s +
+                  0.020 * Math.exp(-Math.pow(u / 0.14, 2)) * Math.sin(Math.PI * s) +
+                  veinRip +
+                  tipCurl;
+                const widthLocal = rLocal * cupU * 0.94;
+                const depthLocal = rLocal * (1 - 0.36 * u * u);
+
+                const wx = spec.x + (radialX * depthLocal + tangX * widthLocal + fr.up[0] * hLocal) * spec.size;
+                const wy = spec.y + (radialY * depthLocal + tangY * widthLocal + fr.up[1] * hLocal) * spec.size;
+                const wz = spec.z + (radialZ * depthLocal + tangZ * widthLocal + fr.up[2] * hLocal) * spec.size;
+
+                const [nx, ny, nz] = normalize3(
+                  radialX * 0.86 + tangX * (u * 0.52) + fr.up[0] * (s > 0.72 ? 0.34 : -0.14),
+                  radialY * 0.86 + tangY * (u * 0.52) + fr.up[1] * (s > 0.72 ? 0.34 : -0.14),
+                  radialZ * 0.86 + tangZ * (u * 0.52) + fr.up[2] * (s > 0.72 ? 0.34 : -0.14)
+                );
+
+                const flame = smoothstep(border - 0.29, border - 0.20, uAbs);
+                const heart =
+                  Math.exp(-Math.pow(u / Math.max(0.12, 0.48 - 0.22 * s), 2)) *
+                  smoothstep(0.08, 0.42, s);
+                const vein = Math.pow(
+                  0.5 + 0.5 * Math.cos(u * 16 * (1 - 0.2 * s) + 0.5 * Math.sin(5 * s + wave)),
+                  3
+                );
+
+                let cr = lerp(pal.pale[0], pal.pink[0], 0.52 + 0.48 * smoothstep(0.05, 0.65, flame));
+                let cg = lerp(pal.pale[1], pal.pink[1], 0.52 + 0.48 * smoothstep(0.05, 0.65, flame));
+                let cb = lerp(pal.pale[2], pal.pink[2], 0.52 + 0.48 * smoothstep(0.05, 0.65, flame));
+
+                const heartAmt = clamp(0.72 * heart + (outer ? 0.08 : 0.22) * (1 - flame), 0, 0.92);
+                cr = lerp(cr, pal.deep[0], heartAmt * 0.82);
+                cg = lerp(cg, pal.deep[1], heartAmt * 0.82);
+                cb = lerp(cb, pal.deep[2], heartAmt * 0.82);
+
+                const veinAmt = 0.24 * vein * (0.28 + 0.72 * smoothstep(0.05, 0.52, s));
+                cr = lerp(cr, pal.pale[0], veinAmt);
+                cg = lerp(cg, pal.pale[1], veinAmt);
+                cb = lerp(cb, pal.pale[2], veinAmt);
+
+                const baseAmt = 0.72 * smoothstep(0.24, 0.02, s);
+                cr = lerp(cr, pal.base[0], baseAmt);
+                cg = lerp(cg, pal.base[1], baseAmt);
+                cb = lerp(cb, pal.base[2], baseAmt);
+
+                if (!outer) {
+                  const rimDark = 0.86 - 0.22 * smoothstep(0.35, 0.95, uAbs) * smoothstep(0.95, 0.72, s);
+                  cr *= rimDark; cg *= rimDark; cb *= rimDark;
+                } else {
+                  const topRim = smoothstep(0.84, 1.0, s) * 0.45;
+                  cr = lerp(cr, 255, topRim);
+                  cg = lerp(cg, 232, topRim);
+                  cb = lerp(cb, 236, topRim);
+                }
+
+                if (outer) {
+                  for (let d = 0; d < drops.length; d++) {
+                    const dr = drops[d];
+                    const ds = (s - dr.s) / dr.r;
+                    const du = (u - dr.u) / (dr.r * 1.9);
+                    const dist2 = ds * ds + du * du;
+                    if (dist2 < 1.0) {
+                      const glint = Math.exp(-dist2 * 2.8) * 0.95;
+                      cr = lerp(cr, 255, glint);
+                      cg = lerp(cg, 255, glint);
+                      cb = lerp(cb, 255, glint);
+                    }
+                  }
+                }
+
+                const scatterRad = 0.85 + rng() * 1.45;
+                const sAng = rng() * Math.PI * 2;
+                const sx = Math.cos(sAng) * scatterRad;
+                const sy = 0.35 + rng() * 1.15;
+                const sz = Math.sin(sAng) * scatterRad * 0.85;
+
+                pushPt(
+                  wx, wy, wz, nx, ny, nz, cr, cg, cb,
+                  2, tulipBaseDelay + (outer ? 0.08 : 0) + (1 - s) * 0.05 + rng() * 0.16,
+                  sx, sy, sz
+                );
+              }
+            }
+          }
+
+          for (let j = 0; j < 7; j++) {
+            const isPistil = j === 6;
+            const ang = (j / 6) * Math.PI * 2;
+            const outR = isPistil ? 0 : 0.058;
+            const stemH = isPistil ? 0.25 : (j % 2 === 0 ? 0.21 : 0.19);
+            const steps = 9;
+            for (let k = 0; k <= steps; k++) {
+              const t = k / steps;
+              const rr = outR * t;
+              const h = stemH * t + 0.05;
+              const oxL = Math.cos(ang) * rr;
+              const ozL = Math.sin(ang) * rr;
+              const wx = spec.x + (fr.right[0] * oxL + fr.fwd[0] * ozL + fr.up[0] * h) * spec.size;
+              const wy = spec.y + (fr.right[1] * oxL + fr.fwd[1] * ozL + fr.up[1] * h) * spec.size;
+              const wz = spec.z + (fr.right[2] * oxL + fr.fwd[2] * ozL + fr.up[2] * h) * spec.size;
+              const isTip = t > 0.62;
+              const col = isPistil
+                ? pal.pistil
+                : (isTip ? pal.anther : pal.pistil);
+              pushPt(
+                wx, wy, wz,
+                fr.up[0], fr.up[1], fr.up[2],
+                col[0], col[1], col[2],
+                2, tulipBaseDelay + 0.04 + rng() * 0.06,
+                (rng() - 0.5) * 0.7, 0.6, (rng() - 0.5) * 0.7
+              );
+            }
+          }
+        }
+      }
+
+      function rebuildTulipsOnly(bloomFactor) {
+        const pts = [];
+        appendTulipPoints(pts, bloomFactor, createRng(777888));
+        const newTulipCount = pts.length / 14;
+        if (tulipStartIdx + newTulipCount === totalPoints) {
+          for (let i = 0; i < newTulipCount; i++) {
+            const dst = tulipStartIdx + i;
+            const k = i * 14;
+            px[dst] = pts[k];
+            py[dst] = pts[k + 1];
+            pz[dst] = pts[k + 2];
+            pnx[dst] = pts[k + 3];
+            pny[dst] = pts[k + 4];
+            pnz[dst] = pts[k + 5];
+            pr[dst] = pts[k + 6];
+            pg[dst] = pts[k + 7];
+            pb[dst] = pts[k + 8];
+          }
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         Z-Buffered Chunky Square-Pixel Mosaic Renderer
+      --------------------------------------------------------------- */
+      const canvas = document.getElementById("bouquet-canvas");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      const stage = document.getElementById("stage");
+
+      const RES_W = 156;
+      const RES_H = 160;
+      const offCanvas = document.createElement("canvas");
+      offCanvas.width = RES_W;
+      offCanvas.height = RES_H;
+      const offCtx = offCanvas.getContext("2d", { alpha: true });
+      const imgData = offCtx.createImageData(RES_W, RES_H);
+      const buf32 = new Uint32Array(imgData.data.buffer);
+      const zBuf = new Float32Array(RES_W * RES_H);
+
+      function sizeCanvas() {
+        const rect = stage.getBoundingClientRect();
+        const maxSide = Math.max(220, Math.min(rect.width, rect.height));
+        const scale = Math.max(1.5, maxSide / RES_H);
+        const cssW = Math.round(RES_W * scale);
+        const cssH = Math.round(RES_H * scale);
+        canvas.style.width = `${cssW}px`;
+        canvas.style.height = `${cssH}px`;
+        canvas.width = RES_W;
+        canvas.height = RES_H;
+        ctx.imageSmoothingEnabled = false;
+      }
+
+      let userYaw = 0.0;
+      let userPitch = 0.24;
+      let targetYaw = 0.0;
+      let targetPitch = 0.24;
+      let gyroYaw = 0.0;
+      let gyroPitch = 0.0;
+      let gyroEnabled = false;
+      let zoom = 1.0;
+      let targetZoom = 1.0;
+      let dragging = false;
+      let lastX = 0, lastY = 0;
+      let pinchDist = 0;
+      let lastInteractTime = -10;
+      let introStart = performance.now();
+      let experienceStarted = false;
+
+      function renderFrame(nowMs) {
+        if (experienceStarted) {
+          const elapsed = (nowMs - introStart) / 1000;
+          const idleSince = (nowMs - lastInteractTime) / 1000;
+
+          const autoSwayYaw = Math.sin(elapsed * 0.42) * 0.28;
+          const autoSwayPitch = 0.24 + Math.sin(elapsed * 0.28 + 0.6) * 0.14;
+          if (!dragging && idleSince > 3.5) {
+            targetYaw = autoSwayYaw + (gyroEnabled ? gyroYaw : 0);
+            targetPitch = clamp(autoSwayPitch + (gyroEnabled ? gyroPitch : 0), -0.45, 1.05);
+          }
+          userYaw += (targetYaw - userYaw) * 0.075;
+          userPitch += (targetPitch - userPitch) * 0.075;
+          zoom += (targetZoom - zoom) * 0.10;
+
+          const cy = Math.cos(userYaw), sy = Math.sin(userYaw);
+          const cp = Math.cos(userPitch), sp = Math.sin(userPitch);
+
+          buf32.fill(0);
+          zBuf.fill(-1e9);
+
+          const lx = -0.42, ly = 0.68, lz = 0.60;
+          const rx2 = 0.62, ry2 = 0.25, rz2 = 0.45;
+
+          const fov = 194 * zoom;
+          const camDist = 4.25;
+          const centerX = RES_W * 0.5;
+          const centerY = RES_H * 0.50;
+          const bouquetYOffset = 0.21;
+
+          const introDur = 4.8;
+          const tNorm = clamp(elapsed / introDur, 0, 1);
+
+          for (let i = 0; i < totalPoints; i++) {
+            const delay = pdelay[i];
+            let prog = 1;
+            if (elapsed < introDur + 1.2) {
+              prog = clamp((tNorm - delay * 0.62) / 0.36, 0, 1);
+              if (prog <= 0.001) continue;
+              const inv = 1 - prog;
+              prog = 1 - inv * inv * inv;
+            }
+
+            let x = px[i];
+            let y = py[i] - bouquetYOffset;
+            let z = pz[i];
+
+            if (prog < 0.999) {
+              const scatter = 1 - prog;
+              if (ptag[i] === 2) {
+                const swirl = scatter * 1.45;
+                const cs = Math.cos(swirl), ss = Math.sin(swirl);
+                const sx = ox[i] * scatter;
+                const sz = oz[i] * scatter;
+                x = x + sx * cs - sz * ss;
+                z = z + sx * ss + sz * cs;
+                y = y + oy[i] * scatter;
+              } else {
+                x += ox[i] * scatter * 0.42;
+                y += oy[i] * scatter * 0.42;
+                z += oz[i] * scatter * 0.42;
+              }
+            }
+
+            const x1 = x * cy + z * sy;
+            const z1 = -x * sy + z * cy;
+            const y2 = y * cp - z1 * sp;
+            const z2 = y * sp + z1 * cp;
+
+            const denom = camDist - z2;
+            if (denom <= 0.4) continue;
+            const invD = fov / denom;
+            const sxScreen = (centerX + x1 * invD) | 0;
+            const syScreen = (centerY - y2 * invD) | 0;
+            if (sxScreen < 0 || sxScreen >= RES_W || syScreen < 0 || syScreen >= RES_H) continue;
+
+            const idx = syScreen * RES_W + sxScreen;
+            if (z2 <= zBuf[idx]) continue;
+
+            const nx0 = pnx[i], ny0 = pny[i], nz0 = pnz[i];
+            const nx1 = nx0 * cy + nz0 * sy;
+            const nz1 = -nx0 * sy + nz0 * cy;
+            const ny2 = ny0 * cp - nz1 * sp;
+            const nz2 = ny0 * sp + nz1 * cp;
+
+            const ndotl1 = nx1 * lx + ny2 * ly + nz2 * lz;
+            const ndotl2 = nx1 * rx2 + ny2 * ry2 + nz2 * rz2;
+            let light = 0.50 + 0.42 * Math.max(0, ndotl1 * 0.85 + 0.25) + 0.14 * Math.max(0, ndotl2);
+            if (nz2 > 0) light += nz2 * 0.08;
+            if (prog < 0.88 && ptag[i] === 2) {
+              light *= lerp(1.45, 1.0, prog / 0.88);
+            }
+
+            let rr = clamp((pr[i] * light) | 0, 0, 255);
+            let gg = clamp((pg[i] * light) | 0, 0, 255);
+            let bb = clamp((pb[i] * light) | 0, 0, 255);
+
+            const aa = prog < 0.4 ? clamp((prog * 640) | 0, 0, 255) : 255;
+            const packed = (aa << 24) | (bb << 16) | (gg << 8) | rr;
+            zBuf[idx] = z2;
+            buf32[idx] = packed;
+            if (zoom > 1.18 && sxScreen + 1 < RES_W && syScreen + 1 < RES_H && ptag[i] >= 0) {
+              const idxR = idx + 1;
+              const idxD = idx + RES_W;
+              if (z2 > zBuf[idxR] + 0.015) { zBuf[idxR] = z2 - 0.015; buf32[idxR] = packed; }
+              if (z2 > zBuf[idxD] + 0.015) { zBuf[idxD] = z2 - 0.015; buf32[idxD] = packed; }
+            }
+          }
+
+          offCtx.putImageData(imgData, 0, 0);
+          ctx.clearRect(0, 0, RES_W, RES_H);
+          ctx.drawImage(offCanvas, 0, 0);
+
+          // Subtle silk/diamond glint pass across wrapping paper & satin bow
+          const glintCycle = 7.5;
+          const glintPhase = (elapsed % glintCycle) / 1.35;
+          if (glintPhase >= 0 && glintPhase <= 1.0 && elapsed > 2.2) {
+            ctx.save();
+            ctx.globalCompositeOperation = "source-atop";
+            const sweepX = lerp(-40, RES_W + 40, glintPhase);
+            const grad = ctx.createLinearGradient(sweepX - 18, 60, sweepX + 18, RES_H);
+            grad.addColorStop(0.0, "rgba(255, 245, 248, 0)");
+            grad.addColorStop(0.5, "rgba(255, 242, 232, 0.28)");
+            grad.addColorStop(1.0, "rgba(255, 245, 248, 0)");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, Math.round(RES_H * 0.42), RES_W, Math.round(RES_H * 0.58));
+            ctx.restore();
+          }
+        }
+
+        updateAudioGlow(nowMs);
+        drawFloatingPetals(nowMs);
+        requestAnimationFrame(renderFrame);
+      }
+
+      /* ---------------------------------------------------------------
+         GPU-Friendly Audio-Reactive Ambient Glow
+      --------------------------------------------------------------- */
+      let analyserNode = null;
+      let analyserData = null;
+
+      function updateAudioGlow(nowMs) {
+        if (!backdropPulseEl) return;
+        const t = nowMs * 0.001;
+        let energy = 0;
+        if (musicPlaying) {
+          if (analyserNode && analyserData && !usingFallbackSynth && bgAudio && !bgAudio.paused) {
+            analyserNode.getByteFrequencyData(analyserData);
+            let sum = 0;
+            const bins = Math.min(18, analyserData.length);
+            for (let i = 0; i < bins; i++) sum += analyserData[i];
+            energy = clamp(sum / (bins * 255), 0, 1);
+          } else {
+            // Smooth ambient wave + decay from music-box note triggers
+            energy = 0.22 + 0.14 * Math.sin(t * 2.1);
+          }
+        } else {
+          // Very gentle resting velvet breathe
+          energy = 0.08 + 0.06 * Math.sin(t * 0.9);
+        }
+
+        glowPulseLevel = Math.max(glowPulseLevel * 0.91, energy);
+        const op = clamp(0.18 + glowPulseLevel * 0.56, 0.14, 0.78);
+        const sc = 1 + glowPulseLevel * 0.055;
+        backdropPulseEl.style.opacity = op.toFixed(3);
+        backdropPulseEl.style.transform = `scale(${sc.toFixed(3)})`;
+      }
+
+      /* ---------------------------------------------------------------
+         Floating Pixel-Art Petal Clusters
+      --------------------------------------------------------------- */
+      const petalCanvas = document.getElementById("petal-canvas");
+      const pCtx = petalCanvas.getContext("2d");
+      let petalW = 320, petalH = 480;
+      const PIX_SIZE = 5;
+
+      const PETAL_SHAPES = [
+        [[0,0],[1,0],[0,1],[1,1]],
+        [[1,0],[0,1],[1,1],[2,1],[1,2]],
+        [[0,0],[1,0],[1,1],[2,1]],
+        [[0,1],[1,0],[1,1],[0,2]],
+        [[0,0],[1,0],[0,1]],
+        [[0,0]]
+      ];
+      const PETAL_COLORS = [
+        "rgba(242, 162, 178, 0.72)",
+        "rgba(224, 122, 146, 0.65)",
+        "rgba(252, 208, 218, 0.68)",
+        "rgba(196, 98, 122, 0.56)"
+      ];
+
+      /* Pixel heart & tiny sparkle shapes for click/tap burst */
+      const HEART_SHAPE = [
+        [1,0],[3,0],
+        [0,1],[1,1],[2,1],[3,1],[4,1],
+        [1,2],[2,2],[3,2],
+        [2,3]
+      ];
+      const BURST_COLORS = [
+        "#ffd9e0",
+        "#f3a6b4",
+        "#ff7c98",
+        "#ffeef2",
+        "#e29aad"
+      ];
+
+      const ambientPetals = [];
+      const pixelSparkles = [];
+      const burstParticles = [];
+      const showerParticles = [];
+      const fireworkParticles = [];
+      const shootingStars = [];
+      let showerEndTime = 0;
+      let nextFireworkAt = performance.now() + 7500;
+      let nextShootingStarAt = performance.now() + 10500;
+
+      const FIREWORK_COLORS = [
+        "#ffd9e0",
+        "#f3a6b4",
+        "#e8d2be",
+        "#fff5f7"
+      ];
+
+      function spawnFirework(nowMs) {
+        const cx = petalW * (0.18 + Math.random() * 0.64);
+        const cy = petalH * (0.14 + Math.random() * 0.42);
+        const count = 18;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;
+          const speed = 28 + Math.random() * 54;
+          fireworkParticles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 0,
+            maxLife: 1.05 + Math.random() * 0.55,
+            color: FIREWORK_COLORS[(Math.random() * FIREWORK_COLORS.length) | 0],
+            size: Math.random() > 0.5 ? 3 : 2
+          });
+        }
+        if (fireworkParticles.length > 60) {
+          fireworkParticles.splice(0, fireworkParticles.length - 60);
+        }
+        nextFireworkAt = nowMs + 7000 + Math.random() * 3000;
+      }
+
+      function spawnShootingStar(nowMs) {
+        const fromLeft = Math.random() > 0.4;
+        shootingStars.push({
+          x: fromLeft ? petalW * (0.05 + Math.random() * 0.35) : petalW * (0.65 + Math.random() * 0.3),
+          y: petalH * (0.05 + Math.random() * 0.22),
+          vx: (fromLeft ? 1 : -1) * (160 + Math.random() * 110),
+          vy: 75 + Math.random() * 55,
+          life: 0,
+          maxLife: 1.0 + Math.random() * 0.45,
+          size: 2.5
+        });
+        if (shootingStars.length > 3) {
+          shootingStars.shift();
+        }
+        nextShootingStarAt = nowMs + 10000 + Math.random() * 5000;
+      }
+
+      function initAmbientPetals() {
+        const rng = createRng(991122);
+        ambientPetals.length = 0;
+        for (let i = 0; i < 42; i++) {
+          ambientPetals.push({
+            x: rng(),
+            y: rng(),
+            vx: (rng() - 0.5) * 0.012,
+            vy: -0.008 - rng() * 0.016,
+            shape: PETAL_SHAPES[(rng() * PETAL_SHAPES.length) | 0],
+            color: PETAL_COLORS[(rng() * PETAL_COLORS.length) | 0],
+            phase: rng() * Math.PI * 2,
+            sway: 0.008 + rng() * 0.014,
+            scale: rng() > 0.35 ? 1 : 0.75
+          });
+        }
+
+        // Sparse twinkling background pixel stars/sparkles
+        pixelSparkles.length = 0;
+        const sparkleRng = createRng(445566);
+        for (let i = 0; i < 36; i++) {
+          pixelSparkles.push({
+            x: sparkleRng(),
+            y: sparkleRng(),
+            size: sparkleRng() > 0.65 ? 3 : 2,
+            phase: sparkleRng() * Math.PI * 2,
+            speed: 0.9 + sparkleRng() * 1.6,
+            isCross: sparkleRng() > 0.72,
+            color: sparkleRng() > 0.4 ? "rgba(255, 224, 232, 0.85)" : "rgba(255, 245, 230, 0.75)"
+          });
+        }
+      }
+
+      /* Lightweight click/tap burst of pixel petals & hearts on #petal-canvas */
+      function spawnBurst(clientX, clientY) {
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const isHeart = i % 3 === 0;
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+          const speed = 38 + Math.random() * 82;
+          burstParticles.push({
+            x: clientX,
+            y: clientY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 48 - Math.random() * 34,
+            life: 0,
+            maxLife: 0.85 + Math.random() * 0.55,
+            isHeart,
+            shape: isHeart ? HEART_SHAPE : PETAL_SHAPES[(Math.random() * PETAL_SHAPES.length) | 0],
+            color: BURST_COLORS[(Math.random() * BURST_COLORS.length) | 0],
+            size: isHeart ? 2.6 : 3.2 + Math.random() * 1.4
+          });
+        }
+        // Keep array bounded for zero lag on older mobile devices
+        if (burstParticles.length > 140) {
+          burstParticles.splice(0, burstParticles.length - 140);
+        }
+      }
+
+      /* ~3-second falling petal & pixel heart shower triggered on double-tap / double-click */
+      function triggerPetalShower() {
+        showerEndTime = performance.now() + 3000;
+      }
+
+      function spawnShowerParticle() {
+        const isHeart = Math.random() < 0.38;
+        showerParticles.push({
+          x: Math.random() * petalW,
+          y: -18 - Math.random() * 24,
+          vx: (Math.random() - 0.5) * 36,
+          vy: 78 + Math.random() * 88,
+          phase: Math.random() * Math.PI * 2,
+          sway: 24 + Math.random() * 30,
+          life: 0,
+          maxLife: 4.4,
+          isHeart,
+          shape: isHeart ? HEART_SHAPE : PETAL_SHAPES[(Math.random() * PETAL_SHAPES.length) | 0],
+          color: BURST_COLORS[(Math.random() * BURST_COLORS.length) | 0],
+          size: isHeart ? 2.6 : 3.4 + Math.random() * 1.4
+        });
+        if (showerParticles.length > 90) {
+          showerParticles.splice(0, showerParticles.length - 90);
+        }
+      }
+
+      function sizePetalCanvas() {
+        petalW = window.innerWidth;
+        petalH = window.innerHeight;
+        petalCanvas.width = petalW;
+        petalCanvas.height = petalH;
+        pCtx.imageSmoothingEnabled = false;
+      }
+
+      let lastPetalTs = performance.now();
+      function drawFloatingPetals(nowMs) {
+        const dt = Math.min(0.05, (nowMs - lastPetalTs) / 1000);
+        lastPetalTs = nowMs;
+        pCtx.clearRect(0, 0, petalW, petalH);
+        const t = nowMs * 0.001;
+
+        // 1. Subtle twinkling background pixel sparkles
+        for (let i = 0; i < pixelSparkles.length; i++) {
+          const sp = pixelSparkles[i];
+          const tw = 0.5 + 0.5 * Math.sin(t * sp.speed + sp.phase);
+          if (tw < 0.12) continue;
+          const sx = Math.round(sp.x * petalW);
+          const sy = Math.round(sp.y * petalH);
+          const sz = sp.size;
+          pCtx.fillStyle = sp.color;
+          pCtx.globalAlpha = tw * 0.72;
+          pCtx.fillRect(sx, sy, sz, sz);
+          if (sp.isCross && tw > 0.55) {
+            pCtx.globalAlpha = (tw - 0.35) * 0.48;
+            pCtx.fillRect(sx - sz, sy, sz, sz);
+            pCtx.fillRect(sx + sz, sy, sz, sz);
+            pCtx.fillRect(sx, sy - sz, sz, sz);
+            pCtx.fillRect(sx, sy + sz, sz, sz);
+          }
+        }
+
+        // 2. Drifting ambient pixel petals
+        for (let i = 0; i < ambientPetals.length; i++) {
+          const p = ambientPetals[i];
+          p.y += p.vy * dt;
+          p.x += (p.vx + Math.sin(t * 0.9 + p.phase) * p.sway) * dt;
+          if (p.y < -0.06) { p.y = 1.05; p.x = Math.random(); }
+          if (p.x < -0.06) p.x = 1.05;
+          if (p.x > 1.06) p.x = -0.05;
+
+          const baseX = Math.round((p.x * petalW) / PIX_SIZE) * PIX_SIZE;
+          const baseY = Math.round((p.y * petalH) / PIX_SIZE) * PIX_SIZE;
+          const sz = Math.round(PIX_SIZE * p.scale);
+          pCtx.fillStyle = p.color;
+          const alphaTwinkle = 0.65 + 0.35 * Math.sin(t * 2.1 + p.phase);
+          pCtx.globalAlpha = alphaTwinkle;
+          for (let j = 0; j < p.shape.length; j++) {
+            pCtx.fillRect(
+              baseX + p.shape[j][0] * sz,
+              baseY + p.shape[j][1] * sz,
+              sz, sz
+            );
+          }
+        }
+
+        // 3. Click/tap burst pixel petals & hearts
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const bp = burstParticles[i];
+          bp.life += dt;
+          if (bp.life >= bp.maxLife) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+          bp.vx *= Math.pow(0.28, dt);
+          bp.vy -= 18 * dt;
+          bp.x += bp.vx * dt;
+          bp.y += bp.vy * dt;
+
+          const fade = 1 - bp.life / bp.maxLife;
+          const sz = Math.max(2, Math.round(bp.size));
+          const ox = bp.isHeart ? bp.x - sz * 2 : bp.x;
+          const oy = bp.isHeart ? bp.y - sz * 1.5 : bp.y;
+          pCtx.fillStyle = bp.color;
+          pCtx.globalAlpha = fade * 0.92;
+          for (let j = 0; j < bp.shape.length; j++) {
+            pCtx.fillRect(
+              Math.round(ox + bp.shape[j][0] * sz),
+              Math.round(oy + bp.shape[j][1] * sz),
+              sz, sz
+            );
+          }
+        }
+
+        // 4. Double-tap / double-click 3-second falling petal & heart shower
+        if (nowMs < showerEndTime && Math.random() < 0.55) {
+          spawnShowerParticle();
+        }
+        for (let i = showerParticles.length - 1; i >= 0; i--) {
+          const sp = showerParticles[i];
+          sp.life += dt;
+          sp.x += (sp.vx + Math.sin(t * 2.4 + sp.phase) * sp.sway) * dt;
+          sp.y += sp.vy * dt;
+          if (sp.y > petalH + 24 || sp.life >= sp.maxLife) {
+            showerParticles.splice(i, 1);
+            continue;
+          }
+          const fade = sp.y > petalH * 0.8 ? clamp((petalH + 16 - sp.y) / (petalH * 0.2), 0, 1) : 1;
+          const sz = Math.max(2, Math.round(sp.size));
+          pCtx.fillStyle = sp.color;
+          pCtx.globalAlpha = fade * 0.88;
+          for (let j = 0; j < sp.shape.length; j++) {
+            pCtx.fillRect(
+              Math.round(sp.x + sp.shape[j][0] * sz),
+              Math.round(sp.y + sp.shape[j][1] * sz),
+              sz, sz
+            );
+          }
+        }
+
+        // 5. Gentle background pixel fireworks (sparkle bursts) every 7–10s
+        if (nowMs >= nextFireworkAt) {
+          spawnFirework(nowMs);
+        }
+        for (let i = fireworkParticles.length - 1; i >= 0; i--) {
+          const fp = fireworkParticles[i];
+          fp.life += dt;
+          if (fp.life >= fp.maxLife) {
+            fireworkParticles.splice(i, 1);
+            continue;
+          }
+          fp.vx *= Math.pow(0.45, dt);
+          fp.vy = fp.vy * Math.pow(0.45, dt) + 26 * dt;
+          fp.x += fp.vx * dt;
+          fp.y += fp.vy * dt;
+          const fade = 1 - fp.life / fp.maxLife;
+          pCtx.fillStyle = fp.color;
+          pCtx.globalAlpha = fade * 0.65;
+          pCtx.fillRect(Math.round(fp.x), Math.round(fp.y), fp.size, fp.size);
+        }
+
+        // 6. Diagonal pixel shooting stars with fading trail every 10–15s
+        if (nowMs >= nextShootingStarAt) {
+          spawnShootingStar(nowMs);
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.life += dt;
+          if (st.life >= st.maxLife) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          st.x += st.vx * dt;
+          st.y += st.vy * dt;
+          const fade = Math.sin((st.life / st.maxLife) * Math.PI);
+          const steps = 6;
+          for (let j = 0; j < steps; j++) {
+            const tx = st.x - st.vx * dt * j * 1.4;
+            const ty = st.y - st.vy * dt * j * 1.4;
+            const tailAlpha = fade * (1 - j / steps) * 0.8;
+            pCtx.fillStyle = j === 0 ? "#fff8fa" : "#ffd9e0";
+            pCtx.globalAlpha = tailAlpha;
+            pCtx.fillRect(Math.round(tx), Math.round(ty), st.size, st.size);
+          }
+        }
+        pCtx.globalAlpha = 1;
+      }
+
+      /* ---------------------------------------------------------------
+         Scrolling Python/NumPy Parametric Code Panel
+      --------------------------------------------------------------- */
+      const CODE_LINES = [
+        [294, [["cm", "# My true and only love; Naghm — my Paradise"]]],
+        [295, [["op", "frame = "], ["fn", "flower_frame"], ["op", "(axis, rng.uniform("], ["num", "-0.20, 0.20"], ["op", "))"]]],
+        [296, [["op", "knots = np.array(["], ["num", "0.04, 0.21, 0.42, 0.75, 1.0"], ["op", "])"]]],
+        [297, [["op", "closed = np.array(["], ["num", "0.04, 0.25, 0.35, 0.27, 0.08"], ["op", "])"]]],
+        [298, [["op", "opened = closed + loose * (np.array(["], ["num", "0.04, 0.23, 0.43, 0.43, 0.35"], ["op", "]) - closed)"]]],
+        [299, [["op", "s = np.linspace("], ["num", "0, 1"], ["op", ", int("], ["num", "1.25"], ["op", " * TULIP_H / spacing))[:, None]"]]],
+        [300, [["op", "u = np.linspace("], ["num", "-1, 1"], ["op", ", int("], ["num", "1.15"], ["op", " / spacing))[None, :]"]]],
+        [301, [["op", "outline = np.sin(math.pi * ("], ["num", "0.35 + 0.62"], ["op", " * s)) ** "], ["num", "0.65"], ["op", " * (1 - s ** 6) ** "], ["num", "0.5"]]],
+        [302, [["kw", "for"], ["op", " petal "], ["kw", "in"], ["op", " "], ["fn", "range"], ["op", "("], ["num", "6"], ["op", "):"]]],
+        [303, [["op", "    outer = petal >= "], ["num", "3"]]],
+        [304, [["op", "    turn, tall, lean, wave = rng.uniform("], ["num", "-0.30, 0.30"], ["op", "), rng.uniform("], ["num", "0.93, 1.07"], ["op", ")"]]],
+        [305, [["op", "    angle = (petal / "], ["num", "6"], ["op", ") * TAU + outline * u"]]],
+        [306, [["op", "    r = np.polyval(np.polyfit(knots, opened, "], ["num", "4"], ["op", "), s) * FLIP_WIDTH"]]],
+        [307, [["op", "    r += lean * flare * s ** "], ["num", "2"], ["op", " + "], ["num", "0.020"], ["op", " * np.exp(-(u / "], ["num", "0.14"], ["op", ") ** "], ["num", "2"], ["op", ")"]]],
+        [308, [["op", "    height = TULIP_H * tall * s * ("], ["num", "1.03"], ["op", " "], ["kw", "if"], ["op", " outer "], ["kw", "else"], ["op", " "], ["num", "0.99"], ["op", ")"]]],
+        [309, [["op", "    border = "], ["num", "0.79"], ["op", " + "], ["num", "0.07"], ["op", " * np.sin("], ["num", "17"], ["op", " * s + wave) - "], ["num", "0.38"], ["op", " * smoothstep("], ["num", "0.55, 1.0"], ["op", ", s)"]]],
+        [310, [["op", "    flame = "], ["fn", "smoothstep"], ["op", "(border - "], ["num", "0.29"], ["op", ", border - "], ["num", "0.20"], ["op", ", np.abs(u))"]]],
+        [311, [["op", "    heart = np.exp(-(u / ("], ["num", "0.48 - 0.22"], ["op", " * s)) ** "], ["num", "2"], ["op", ") * smoothstep("], ["num", "0.08, 0.42"], ["op", ", s)"]]],
+        [312, [["op", "    vein = ("], ["num", "0.5 + 0.5"], ["op", " * np.cos(u * "], ["num", "16"], ["op", " * (1 - "], ["num", "0.2"], ["op", " * s))) ** "], ["num", "3"]]],
+        [313, [["op", "    color = "], ["fn", "mix"], ["op", "(rgb(PETAL_PALE), rgb(PETAL_PINK), flame)"]]],
+        [314, [["op", "    color = "], ["fn", "mix"], ["op", "(color, rgb(PETAL_DEEP), np.clip("], ["num", "0.72"], ["op", " * heart, "], ["num", "0, 1"], ["op", "))"]]],
+        [315, [["op", "    color = "], ["fn", "mix"], ["op", "(color, rgb(PETAL_BASE), smoothstep("], ["num", "0.24, 0.02"], ["op", ", s))"]]],
+        [316, [["kw", "    if"], ["op", " outer:"]]],
+        [317, [["op", "        drop = (ds / dr) ** "], ["num", "2"], ["op", " + (du / ("], ["num", "1.9"], ["op", " * dr)) ** "], ["num", "2"]]],
+        [318, [["op", "        color = "], ["fn", "mix"], ["op", "(color, rgb("], ["num", "255, 255, 255"], ["op", "), "], ["num", "0.95"], ["op", " * np.exp(-drop * "], ["num", "2.8"], ["op", "))"]]],
+        [319, [["kw", "for"], ["op", " j "], ["kw", "in"], ["op", " "], ["fn", "range"], ["op", "("], ["num", "7"], ["op", "):"]]],
+        [320, [["op", "    tint = "], ["fn", "np.where"], ["op", "(t > "], ["num", "0.62"], ["op", ", rgb(ANTHER_COLOR), rgb(PISTIL_COLOR))"]]],
+        [321, [["fn", "    self._add_patch"], ["op", "(pos, nrm, tint)  "], ["cm", "# always for you, Naghm ❤️"]]]
+      ];
+
+      function buildCodePanel() {
+        const track = document.getElementById("code-track");
+        if (!track) return;
+        const renderPass = () =>
+          CODE_LINES.map(([ln, parts]) => {
+            const spans = parts.map(([cls, txt]) => {
+              const esc = txt.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+              return `<span class="tk-${cls}">${esc}</span>`;
+            }).join("");
+            return `<div class="code-line"><span class="ln">${ln}</span><span>${spans}</span></div>`;
+          }).join("");
+        track.innerHTML = renderPass() + renderPass();
+
+        let scrollY = 0;
+        let lastTs = performance.now();
+        function stepScroll(now) {
+          const dt = Math.min(0.05, (now - lastTs) / 1000);
+          lastTs = now;
+          const halfH = track.scrollHeight / 2;
+          const panel = document.getElementById("code-panel");
+          if (halfH > 10 && panel && !panel.classList.contains("collapsed")) {
+            scrollY = (scrollY + dt * 15.5) % halfH;
+            track.style.transform = `translateY(${-scrollY.toFixed(1)}px)`;
+          }
+          requestAnimationFrame(stepScroll);
+        }
+        requestAnimationFrame(stepScroll);
+      }
+
+      /* ---------------------------------------------------------------
+         Audio Engine: real fall_love.mp3 with seamless Web Audio fallback
+      --------------------------------------------------------------- */
+      const bgAudio = document.getElementById("bg-audio");
+      let audioCtx = null;
+      let musicPlaying = false;
+      let musicTimer = null;
+      let usingFallbackSynth = false;
+      let audioSourceNode = null;
+      const melodyNotes = [
+        659.25, 587.33, 523.25, 659.25, 783.99, 659.25, 523.25, 493.88,
+        523.25, 659.25, 698.46, 659.25, 587.33, 440.00, 523.25, 659.25,
+        783.99, 880.00, 783.99, 659.25, 587.33, 523.25, 493.88, 523.25
+      ];
+      let noteIdx = 0;
+
+      function ensureAudioCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function setupAnalyserForBgAudio() {
+        if (!bgAudio || audioSourceNode) return;
+        const ctxA = ensureAudioCtx();
+        if (!ctxA) return;
+        try {
+          audioSourceNode = ctxA.createMediaElementSource(bgAudio);
+          analyserNode = ctxA.createAnalyser();
+          analyserNode.fftSize = 64;
+          analyserData = new Uint8Array(analyserNode.frequencyBinCount);
+          audioSourceNode.connect(analyserNode);
+          analyserNode.connect(ctxA.destination);
+        } catch (err) {
+          // Ignore if media source cannot be connected
+        }
+      }
+
+      function playBellNote(freq) {
+        const ctxA = ensureAudioCtx();
+        if (!ctxA) return;
+        glowPulseLevel = Math.max(glowPulseLevel, 0.72);
+        const now = ctxA.currentTime;
+        const osc = ctxA.createOscillator();
+        const overtone = ctxA.createOscillator();
+        const gain = ctxA.createGain();
+        const oGain = ctxA.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        overtone.type = "triangle";
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.055, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+        oGain.gain.setValueAtTime(0.0001, now);
+        oGain.gain.linearRampToValueAtTime(0.016, now + 0.015);
+        oGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+
+        osc.connect(gain);
+        overtone.connect(oGain);
+        oGain.connect(gain);
+        gain.connect(ctxA.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 2.3);
+        overtone.stop(now + 1.1);
+      }
+
+      function startFallbackSynth() {
+        usingFallbackSynth = true;
+        if (musicTimer) clearInterval(musicTimer);
+        playBellNote(melodyNotes[noteIdx % melodyNotes.length]);
+        noteIdx++;
+        musicTimer = setInterval(() => {
+          if (!musicPlaying || !usingFallbackSynth) return;
+          playBellNote(melodyNotes[noteIdx % melodyNotes.length]);
+          noteIdx++;
+        }, 560);
+      }
+
+      function startMusic() {
+        const btn = document.getElementById("btn-music");
+        musicPlaying = true;
+        if (btn) btn.classList.add("active");
+        if (bgAudio && bgAudio.getAttribute("src")) {
+          setupAnalyserForBgAudio();
+          const playPromise = bgAudio.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise
+              .then(() => {
+                usingFallbackSynth = false;
+              })
+              .catch(() => {
+                startFallbackSynth();
+              });
+          } else {
+            usingFallbackSynth = false;
+          }
+        } else {
+          startFallbackSynth();
+        }
+      }
+
+      function stopMusic() {
+        const btn = document.getElementById("btn-music");
+        musicPlaying = false;
+        if (btn) btn.classList.remove("active");
+        if (bgAudio) bgAudio.pause();
+        if (musicTimer) {
+          clearInterval(musicTimer);
+          musicTimer = null;
+        }
+      }
+
+      function toggleMusic() {
+        if (!musicPlaying) startMusic();
+        else stopMusic();
+      }
+
+      /* ---------------------------------------------------------------
+         Mobile Gyroscope Tilt (with iOS 13+ permission on user gesture)
+      --------------------------------------------------------------- */
+      function initGyroscope() {
+        const handleOrientation = (e) => {
+          if (e.gamma == null || e.beta == null) return;
+          gyroEnabled = true;
+          gyroYaw = clamp(e.gamma * 0.014, -0.34, 0.34);
+          gyroPitch = clamp((e.beta - 42) * 0.008, -0.22, 0.22);
+        };
+
+        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+          DeviceOrientationEvent.requestPermission()
+            .then((state) => {
+              if (state === "granted") {
+                window.addEventListener("deviceorientation", handleOrientation, { passive: true });
+              }
+            })
+            .catch(() => {});
+        } else if (typeof window.DeviceOrientationEvent !== "undefined") {
+          window.addEventListener("deviceorientation", handleOrientation, { passive: true });
+        }
+      }
+
+      /* ---------------------------------------------------------------
+         Entry Screen Overlay Handler (unlocks audio + gyro + bloom!)
+      --------------------------------------------------------------- */
+      const entryOverlay = document.getElementById("entry-overlay");
+      const entryBtn = document.getElementById("entry-btn");
+      let entryClicked = false;
+      entryBtn.addEventListener("click", () => {
+        if (entryClicked) return;
+        entryClicked = true;
+        entryOverlay.classList.add("hidden");
+        startMusic();
+        initGyroscope();
+        // Gently ease the 3D tulip assembly start right as the glass overlay fades away
+        setTimeout(() => {
+          experienceStarted = true;
+          introStart = performance.now();
+        }, 240);
+        scheduleA2hsHint();
+      });
+
+      /* ---------------------------------------------------------------
+         Subtle Add-to-Home-Screen Hint (shows once after entry)
+      --------------------------------------------------------------- */
+      const a2hsHint = document.getElementById("a2hs-hint");
+      const a2hsClose = document.getElementById("a2hs-close");
+      function scheduleA2hsHint() {
+        try {
+          if (localStorage.getItem("naghm_a2hs_dismissed") === "1") return;
+        } catch (err) {}
+        setTimeout(() => {
+          if (a2hsHint && !document.body.classList.contains("wallpaper-mode")) {
+            a2hsHint.classList.add("show");
+          }
+        }, 9500);
+      }
+      if (a2hsClose && a2hsHint) {
+        a2hsClose.addEventListener("click", (e) => {
+          e.stopPropagation();
+          a2hsHint.classList.remove("show");
+          try {
+            localStorage.setItem("naghm_a2hs_dismissed", "1");
+          } catch (err) {}
+        });
+      }
+
+      /* ---------------------------------------------------------------
+         Pointer / Touch Controls (Orbit + Pinch Zoom + Double-Tap Reset)
+      --------------------------------------------------------------- */
+      const dragHint = document.getElementById("drag-hint");
+      let hintHidden = false;
+      function markInteracted() {
+        lastInteractTime = performance.now();
+        if (!hintHidden) {
+          hintHidden = true;
+          dragHint.classList.add("hidden");
+        }
+      }
+
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.button && e.button !== 0) return;
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        stage.setPointerCapture(e.pointerId);
+        spawnBurst(e.clientX, e.clientY);
+        markInteracted();
+      });
+
+      stage.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        targetYaw += dx * 0.0095;
+        targetPitch = clamp(targetPitch + dy * 0.0075, -0.45, 1.05);
+        markInteracted();
+      });
+
+      stage.addEventListener("pointerup", () => { dragging = false; });
+      stage.addEventListener("pointercancel", () => { dragging = false; });
+
+      stage.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        targetZoom = clamp(targetZoom - e.deltaY * 0.0008, 0.72, 1.65);
+        markInteracted();
+      }, { passive: false });
+
+      stage.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          dragging = false;
+          pinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          markInteracted();
+        }
+      }, { passive: true });
+
+      stage.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2 && pinchDist > 10) {
+          const d = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          targetZoom = clamp(targetZoom * (d / pinchDist), 0.72, 1.65);
+          pinchDist = d;
+          markInteracted();
+        }
+      }, { passive: true });
+
+      stage.addEventListener("dblclick", () => {
+        targetYaw = 0;
+        targetPitch = 0.24;
+        targetZoom = 1.0;
+        lastInteractTime = -10;
+        triggerPetalShower();
+      });
+
+      /* ---------------------------------------------------------------
+         Buttons & UI Wiring
+      --------------------------------------------------------------- */
+      const btnCode = document.getElementById("btn-code");
+      const codePanel = document.getElementById("code-panel");
+      btnCode.addEventListener("click", () => {
+        const collapsed = codePanel.classList.toggle("collapsed");
+        btnCode.classList.toggle("active", !collapsed);
+        setTimeout(sizeCanvas, 420);
+      });
+
+      const btnBloom = document.getElementById("btn-bloom");
+      const bloomPop = document.getElementById("bloom-pop");
+      const bloomSlider = document.getElementById("bloom-slider");
+      btnBloom.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = bloomPop.classList.toggle("open");
+        btnBloom.classList.toggle("active", open);
+      });
+      bloomSlider.addEventListener("input", () => {
+        rebuildTulipsOnly(parseInt(bloomSlider.value, 10) / 100);
+      });
+      document.addEventListener("click", (e) => {
+        if (!bloomPop.contains(e.target) && e.target !== btnBloom) {
+          bloomPop.classList.remove("open");
+          btnBloom.classList.remove("active");
+        }
+      });
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        introStart = performance.now();
+        targetYaw = 0;
+        targetPitch = 0.24;
+        targetZoom = 1.0;
+        lastInteractTime = -10;
+      });
+
+      const btnPalette = document.getElementById("btn-palette");
+      btnPalette.addEventListener("click", () => {
+        activeThemeIdx = (activeThemeIdx + 1) % PALETTE_THEMES.length;
+        const theme = PALETTE_THEMES[activeThemeIdx];
+        PALETTES = theme.palettes;
+        if (backdropPulseEl) {
+          backdropPulseEl.style.background = theme.glow;
+        }
+        rebuildTulipsOnly(parseInt(bloomSlider.value, 10) / 100);
+        btnPalette.title = `Palette: ${theme.name}`;
+      });
+
+      document.getElementById("btn-music").addEventListener("click", toggleMusic);
+
+      /* ---------------------------------------------------------------
+         Love Letter Modal with Smooth Typewriter Effect
+      --------------------------------------------------------------- */
+      const modal = document.getElementById("letter-modal");
+      const letterBodyEl = document.getElementById("letter-body");
+      const letterText = `Every single pixel in this bouquet was gathered just for you — soft blush tulips that never fade, wrapped with love and every quiet wish I hold in my heart. Through every moment of our ${formattedDays} days together since February 20, 2023, you have been my peace, my joy, and my forever home.`;
+      let typeTimer = null;
+
+      function stopTypewriter() {
+        if (typeTimer) {
+          clearInterval(typeTimer);
+          typeTimer = null;
+        }
+      }
+
+      function startTypewriter() {
+        stopTypewriter();
+        letterBodyEl.textContent = "";
+        const textNode = document.createTextNode("");
+        const caret = document.createElement("span");
+        caret.className = "type-caret";
+        caret.setAttribute("aria-hidden", "true");
+        letterBodyEl.appendChild(textNode);
+        letterBodyEl.appendChild(caret);
+
+        let idx = 0;
+        typeTimer = setInterval(() => {
+          idx++;
+          textNode.textContent = letterText.slice(0, idx);
+          if (idx >= letterText.length) {
+            stopTypewriter();
+          }
+        }, 28);
+      }
+
+      document.getElementById("btn-letter").addEventListener("click", () => {
+        modal.classList.add("open");
+        startTypewriter();
+      });
+      document.getElementById("letter-close").addEventListener("click", () => {
+        modal.classList.remove("open");
+        stopTypewriter();
+      });
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.remove("open");
+          stopTypewriter();
+        }
+      });
+
+      /* ---------------------------------------------------------------
+         Secret Easter Egg Modal (3 quick taps on heart or secret footer)
+      --------------------------------------------------------------- */
+      const secretModal = document.getElementById("secret-modal");
+      let secretTapCount = 0;
+      let secretTapTimer = null;
+
+      function registerSecretTap(e) {
+        if (document.body.classList.contains("wallpaper-mode")) return;
+        e.stopPropagation();
+        secretTapCount++;
+        if (secretTapTimer) clearTimeout(secretTapTimer);
+        if (secretTapCount >= 3) {
+          secretTapCount = 0;
+          secretModal.classList.add("open");
+        } else {
+          secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 900);
+        }
+      }
+
+      const secretHeartEl = document.getElementById("secret-heart");
+      const secretFooterEl = document.getElementById("secret-footer");
+      if (secretHeartEl) secretHeartEl.addEventListener("click", registerSecretTap);
+      if (secretFooterEl) secretFooterEl.addEventListener("click", registerSecretTap);
+
+      document.getElementById("secret-close").addEventListener("click", () => {
+        secretModal.classList.remove("open");
+      });
+      secretModal.addEventListener("click", (e) => {
+        if (e.target === secretModal) secretModal.classList.remove("open");
+      });
+
+      /* ---------------------------------------------------------------
+         Wallpaper / Polaroid Mode (clean full-screen bouquet screenshot)
+      --------------------------------------------------------------- */
+      const btnWallpaper = document.getElementById("btn-wallpaper");
+      function exitWallpaperMode() {
+        if (document.body.classList.contains("wallpaper-mode")) {
+          document.body.classList.remove("wallpaper-mode");
+          btnWallpaper.classList.remove("active");
+          setTimeout(sizeCanvas, 200);
+        }
+      }
+
+      btnWallpaper.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const active = document.body.classList.toggle("wallpaper-mode");
+        btnWallpaper.classList.toggle("active", active);
+        bloomPop.classList.remove("open");
+        btnBloom.classList.remove("active");
+        setTimeout(sizeCanvas, 200);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (document.body.classList.contains("wallpaper-mode") && e.target !== btnWallpaper) {
+          exitWallpaperMode();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          exitWallpaperMode();
+          secretModal.classList.remove("open");
+          modal.classList.remove("open");
+          stopTypewriter();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        sizeCanvas();
+        sizePetalCanvas();
+      });
+
+      /* ---------------------------------------------------------------
+         Bootstrap
+      --------------------------------------------------------------- */
+      allocateAndBuild(0.84);
+      initAmbientPetals();
+      buildCodePanel();
+      sizeCanvas();
+      sizePetalCanvas();
+      requestAnimationFrame(renderFrame);
+    })();
+  </script>
+</body>
+</html>
